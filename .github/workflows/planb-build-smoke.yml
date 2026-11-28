@@ -11,22 +11,19 @@ jobs:
       max-parallel: 5
       matrix:
         tag:
-          - Adobe-Consulting-Services-acs-aem-commons-439308186
-          - davidmoten-rxjava-jdbc-172208960
-          - square-retrofit-305087203
-          - swagger-api-swagger-core-265204530
-          - twilio-twilio-java-266091915
-          - wmixvideo-nfe-150897092
-          - Azure-azure-sdk-for-java-138243244
-          - HubSpot-Baragon-86922674
-          - raphw-byte-buddy-186958650
-          - pgjdbc-pgjdbc-343084227
-          - rinde-RinSim-50180605
-          - square-okhttp-95014919
-          - petergeneric-stdlib-160218990
-          - tananaev-traccar-163222724
-          - Azure-azure-sdk-for-java-151295944
-          - HubSpot-Baragon-198112051
+          - raphw-byte-buddy-363671490
+          - pgjdbc-pgjdbc-377265039
+          - rinde-RinSim-73175857
+          - square-okhttp-99758865
+          - petergeneric-stdlib-203910184
+          - tananaev-traccar-187574671
+          - pgjdbc-pgjdbc-385204059
+          - rinde-RinSim-76296598
+          - square-okhttp-400993850
+          - petergeneric-stdlib-290369132
+          - tananaev-traccar-191463332
+          - petergeneric-stdlib-292030904
+          - tananaev-traccar-255051211
     steps:
       - name: pull (cached then fallback)
         run: |
