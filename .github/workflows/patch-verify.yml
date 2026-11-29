@@ -1,0 +1,200 @@
+name: patch-verify
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "BugSwarm image tag, e.g. Flipkart-foxtrot-97843463"
+        required: true
+      patch_b64:
+        description: "base64 of a unified diff (git format, -p1, paths relative to the failed repository root)"
+        required: true
+      label:
+        description: "artifact name suffix: letters, digits, dots, dashes"
+        required: true
+
+# Verify one externally supplied patch on one BugSwarm image.
+# Same steps as planb-oracle-repo-merge.yml (merge the passed Maven repo into the failed one when
+# the image keeps both, then rerun run_failed.sh); the patch is an input instead of the oracle diff,
+# and it is applied with -p1 inside the failed source tree.
+
+jobs:
+  pcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ inputs.tag }}
+      PATCH_B64: ${{ inputs.patch_b64 }}
+      LABEL: ${{ inputs.label }}
+    steps:
+      - name: pull (cached then fallback)
+        run: |
+          set +e
+          echo "--- cached ---"
+          docker pull bugswarm/cached-images:$TAG
+          c=$?
+          echo "cached_exit=$c"
+          img=""
+          if [ "$c" -eq 0 ]; then
+            img="bugswarm/cached-images:$TAG"
+            docker image inspect "$img" --format 'cached_size_bytes={{.Size}}' || true
+          else
+            echo "--- fallback ---"
+            docker pull bugswarm/images:$TAG
+            f=$?
+            echo "fallback_exit=$f"
+            if [ "$f" -eq 0 ]; then
+              img="bugswarm/images:$TAG"
+              docker image inspect "$img" --format 'fallback_size_bytes={{.Size}}' || true
+            fi
+          fi
+          if [ -z "$img" ]; then
+            echo "PULL_FAILED tag=$TAG"
+            exit 1
+          fi
+          echo "IMAGE=$img" >> "$GITHUB_ENV"
+
+      - name: decode patch
+        run: |
+          set -e
+          printf '%s' "$PATCH_B64" | base64 -d > patch.diff
+          wc -l -c patch.diff
+          echo "files=$(grep -a -c '^diff --git ' patch.diff || true) hunks=$(grep -a -c '^@@ ' patch.diff || true)"
+          echo "PATCH_SHA256=$(sha256sum patch.diff | cut -c1-16)" >> "$GITHUB_ENV"
+
+      - name: start container
+        run: |
+          docker run -d --privileged --name pcheck "$IMAGE" sleep 7200
+          docker ps --filter name=pcheck
+          docker cp patch.diff pcheck:/tmp/model.patch
+
+      - name: dry-run
+        run: |
+          set +e
+          dry_out=$(docker exec pcheck /bin/bash -lc '
+            set +e
+            cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null
+            if [ $? -ne 0 ]; then echo "APPLY_CD_FAILED=1"; exit 0; fi
+            echo "TREE=$PWD"
+            if command -v patch >/dev/null 2>&1; then
+              echo "TOOL=patch"
+              patch -p1 --dry-run < /tmp/model.patch
+              echo "DRY_EXIT=$?"
+            else
+              echo "TOOL=git-apply"
+              git apply -p1 --check /tmp/model.patch 2>&1
+              echo "DRY_EXIT=$?"
+            fi
+          ' 2>&1)
+          echo "$dry_out" | tail -25
+          echo "$dry_out" > dry-run.log
+          tool=$(printf '%s' "$dry_out" | grep -a -oE 'TOOL=[a-z-]+' | head -1 | cut -d= -f2)
+          dry=$(printf '%s' "$dry_out" | grep -a -oE 'DRY_EXIT=-?[0-9]+' | tail -1 | cut -d= -f2)
+          echo "APPLY_TOOL=${tool:-unknown}" >> "$GITHUB_ENV"
+          echo "DRY_EXIT=${dry:-none}" >> "$GITHUB_ENV"
+          echo "tool=$tool dry_exit=$dry"
+
+      - name: apply
+        if: env.DRY_EXIT == '0'
+        run: |
+          set +e
+          ap_out=$(docker exec pcheck /bin/bash -lc '
+            set +e
+            cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null
+            if command -v patch >/dev/null 2>&1; then
+              patch -p1 < /tmp/model.patch
+              echo "APPLY_EXIT=$?"
+            else
+              git apply -p1 /tmp/model.patch 2>&1
+              echo "APPLY_EXIT=$?"
+            fi
+          ' 2>&1)
+          echo "$ap_out" | tail -15
+          echo "$ap_out" > apply.log
+          ap=$(printf '%s' "$ap_out" | grep -a -oE 'APPLY_EXIT=-?[0-9]+' | tail -1 | cut -d= -f2)
+          echo "APPLY_EXIT=${ap:-none}" >> "$GITHUB_ENV"
+          echo "apply_exit=$ap"
+
+      - name: merge .m2 passed -> failed
+        if: env.APPLY_EXIT == '0'
+        run: |
+          set +e
+          docker exec pcheck /bin/bash -lc '
+            set +e
+            SRC=$(ls -d /home/*/.m2/passed 2>/dev/null | head -1)
+            DST=$(ls -d /home/*/.m2/failed 2>/dev/null | head -1)
+            if [ -z "$SRC" ] || [ -z "$DST" ]; then
+              echo "REPO_DIRS_NOT_FOUND passed=[$SRC] failed=[$DST] (single shared repo: nothing to merge)"
+              for h in /home/*; do echo "== $h/.m2"; ls -la "$h/.m2" 2>&1 | head -10; done
+              exit 3
+            fi
+            echo "SRC=$SRC"
+            echo "DST=$DST"
+            du -sh "$SRC" "$DST"
+            cp -an "$SRC/." "$DST/"
+            echo "CP_EXIT=$?"
+            du -sh "$DST"
+          ' > merge.log 2>&1
+          cat merge.log
+          cpe=$(grep -a -oE 'CP_EXIT=-?[0-9]+' merge.log | tail -1 | cut -d= -f2)
+          echo "CP_EXIT=${cpe:-none}" >> "$GITHUB_ENV"
+
+      - name: after (patched + merged)
+        if: env.APPLY_EXIT == '0'
+        run: |
+          set +e
+          docker exec pcheck /bin/bash -lc 't0=$(date +%s); bash /usr/local/bin/run_failed.sh; e=$?; echo "EXIT=$e"; echo "AFTER_SECONDS=$(( $(date +%s) - t0 ))"' > after_merge.log 2>&1
+          ae=$(grep -a -oE 'EXIT=-?[0-9]+' after_merge.log | tail -1 | sed 's/EXIT=//')
+          secs=$(grep -a -oE 'AFTER_SECONDS=-?[0-9]+' after_merge.log | tail -1 | sed 's/AFTER_SECONDS=//')
+          dn=$(grep -a -c 'Downloading:' after_merge.log || true)
+          dd=$(grep -a -c 'Downloaded:' after_merge.log || true)
+          echo "AFTER_EXIT=${ae:-none}" >> "$GITHUB_ENV"
+          echo "AFTER_SECONDS=${secs:-none}" >> "$GITHUB_ENV"
+          echo "DL_COUNT=$dn" >> "$GITHUB_ENV"
+          echo "DLDED_COUNT=$dd" >> "$GITHUB_ENV"
+          echo "after_exit=${ae:-none} after_seconds=${secs:-none} Downloading=$dn Downloaded=$dd"
+          tail -5 after_merge.log
+
+      - name: result
+        if: always()
+        run: |
+          set +e
+          {
+            echo "label=$LABEL"
+            echo "tag=$TAG"
+            echo "image=${IMAGE:-none}"
+            echo "patch_sha256=${PATCH_SHA256:-none}"
+            echo "dry_exit=${DRY_EXIT:-none}"
+            echo "apply_exit=${APPLY_EXIT:-none}"
+            echo "apply_tool=${APPLY_TOOL:-none}"
+            echo "cp_exit=${CP_EXIT:-none}"
+            echo "after_exit=${AFTER_EXIT:-none}"
+            echo "after_seconds=${AFTER_SECONDS:-none}"
+            echo "downloading_count=${DL_COUNT:-none}"
+            echo "downloaded_count=${DLDED_COUNT:-none}"
+            echo "build_result=$(grep -a -m1 -E 'BUILD (SUCCESS|FAILURE)' after_merge.log 2>/dev/null | tr -d '\r')"
+            echo "--- first ERROR lines after the patch ---"
+            grep -a -m 6 -E '^\[ERROR\]' after_merge.log 2>/dev/null | cut -c1-300
+            echo "--- dry-run tail ---"
+            tail -4 dry-run.log 2>/dev/null
+          } > result.txt
+          cat result.txt
+
+      - name: cleanup container
+        if: always()
+        run: |
+          docker rm -f pcheck >/dev/null 2>&1 || true
+
+      - name: upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: patch-verify-${{ inputs.label }}
+          path: |
+            patch.diff
+            dry-run.log
+            apply.log
+            merge.log
+            after_merge.log
+            result.txt
+          if-no-files-found: warn
+          include-hidden-files: false
