@@ -1,0 +1,1815 @@
+{
+ "made_at": "2026-11-30T15:07:07+00:00",
+ "tasks": [
+  {
+   "task_id": "MB-001",
+   "image_tag": "Azure-azure-sdk-for-java-134840154",
+   "repo": "Azure/azure-sdk-for-java",
+   "fail_sha": "185110d8b6070c44eb972245793eefbb9960895d",
+   "class": "COMPILE",
+   "error_files": [
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceGroupImpl.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceGroupsImpl.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/GenericResourceImpl.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/DeploymentImpl.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/GenericResourcesImpl.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceManager.java",
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/DeploymentsImpl.java"
+   ],
+   "line_refs": {
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceGroupImpl.java": [
+     73,
+     84,
+     91,
+     133,
+     134,
+     73,
+     84,
+     91,
+     133,
+     134
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceGroupsImpl.java": [
+     72,
+     72
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/GenericResourceImpl.java": [
+     64,
+     76,
+     82,
+     64,
+     76,
+     82
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/DeploymentImpl.java": [
+     192,
+     194,
+     195,
+     207,
+     209,
+     210,
+     217,
+     219,
+     226,
+     228,
+     229,
+     241,
+     243,
+     244,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283,
+     192,
+     194,
+     195,
+     207,
+     209,
+     210,
+     217,
+     219,
+     226,
+     228,
+     229,
+     241,
+     243,
+     244,
+     251,
+     252,
+     253,
+     254,
+     255,
+     256,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/GenericResourcesImpl.java": [
+     78,
+     79,
+     78,
+     79
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/ResourceManager.java": [
+     152,
+     154,
+     152,
+     154
+    ],
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/implementation/DeploymentsImpl.java": [
+     114,
+     114
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project azure-mgmt-resources: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-002",
+   "image_tag": "Azure-azure-sdk-for-java-151295944",
+   "repo": "Azure/azure-sdk-for-java",
+   "fail_sha": "452ab01a91d8c3f5222e1a72f851329bae3fcb96",
+   "class": "COMPILE",
+   "error_files": [
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/fluentcore/arm/collection/implementation/CreatableResourcesImpl.java"
+   ],
+   "line_refs": {
+    "azure-mgmt-resources/src/main/java/com/microsoft/azure/management/resources/fluentcore/arm/collection/implementation/CreatableResourcesImpl.java": [
+     312,
+     312
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project azure-mgmt-resources: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-003",
+   "image_tag": "Flipkart-foxtrot-97843463",
+   "repo": "Flipkart/foxtrot",
+   "fail_sha": "ea3148943146ab1197d6d0e9a95f1b75a2e4cfd8",
+   "class": "COMPILE",
+   "error_files": [
+    "foxtrot-server/src/main/java/com/flipkart/foxtrot/server/console/ConsoleFetchException.java",
+    "foxtrot-server/src/main/java/com/flipkart/foxtrot/server/console/ConsolePersistenceException.java"
+   ],
+   "line_refs": {
+    "foxtrot-server/src/main/java/com/flipkart/foxtrot/server/console/ConsoleFetchException.java": [
+     9
+    ],
+    "foxtrot-server/src/main/java/com/flipkart/foxtrot/server/console/ConsolePersistenceException.java": [
+     21
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project foxtrot-server: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-004",
+   "image_tag": "HubSpot-Baragon-82788285",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "1f853c269072910a4e93ce70b198fc59d74f9b3e",
+   "class": "COMPILE",
+   "error_files": [
+    "BaragonService/src/main/java/com/hubspot/baragon/service/BaragonService.java"
+   ],
+   "line_refs": {
+    "BaragonService/src/main/java/com/hubspot/baragon/service/BaragonService.java": [
+     8,
+     22,
+     22
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:compile (default-compile) on project BaragonService: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-006",
+   "image_tag": "HubSpot-Baragon-80701890",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "b26b28c09e2f3948ea85c003127126efd98ff37b",
+   "class": "COMPILE",
+   "error_files": [
+    "BaragonService/src/main/java/com/hubspot/baragon/service/resources/LoadBalancerResource.java"
+   ],
+   "line_refs": {
+    "BaragonService/src/main/java/com/hubspot/baragon/service/resources/LoadBalancerResource.java": [
+     27
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:compile (default-compile) on project BaragonService: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-007",
+   "image_tag": "HubSpot-Baragon-89452860",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "b8d0b0a745a58b1a41bc50c7fc26eddf2103910e",
+   "class": "COMPILE",
+   "error_files": [
+    "BaragonData/src/main/java/com/hubspot/baragon/data/BaragonStateDatastore.java"
+   ],
+   "line_refs": {
+    "BaragonData/src/main/java/com/hubspot/baragon/data/BaragonStateDatastore.java": [
+     123
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project BaragonData: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-008",
+   "image_tag": "HubSpot-Baragon-84298249",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "e0b38b8b3efa14054c2e49e6ff9535aa88f2d7c5",
+   "class": "COMPILE",
+   "error_files": [
+    "BaragonService/src/main/java/com/hubspot/baragon/service/config/BaragonConfiguration.java"
+   ],
+   "line_refs": {
+    "BaragonService/src/main/java/com/hubspot/baragon/service/config/BaragonConfiguration.java": [
+     85,
+     85,
+     85,
+     85,
+     85,
+     89,
+     89,
+     89,
+     89,
+     89,
+     90,
+     90,
+     90,
+     97,
+     97,
+     97,
+     97,
+     97,
+     98,
+     98,
+     98,
+     98,
+     98,
+     100,
+     100,
+     100,
+     100,
+     102,
+     102,
+     102,
+     102
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:compile (default-compile) on project BaragonService: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-009",
+   "image_tag": "NanoHttpd-nanohttpd-63780705",
+   "repo": "NanoHttpd/nanohttpd",
+   "fail_sha": "9628584ddde247fda914fd50f2d60362e53cea9f",
+   "class": "COMPILE",
+   "error_files": [
+    "core/src/main/java/fi/iki/elonen/NanoHTTPD.java"
+   ],
+   "line_refs": {
+    "core/src/main/java/fi/iki/elonen/NanoHTTPD.java": [
+     1296,
+     1296
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project nanohttpd: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-010",
+   "image_tag": "davidmoten-rxjava-jdbc-65230624",
+   "repo": "davidmoten/rxjava-jdbc",
+   "fail_sha": "12fa13a1276031b32c4f56ee211f35ed464add7d",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/github/davidmoten/rx/jdbc/Util.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelect.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/tuple/Tuples.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectOperation.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectProducer.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectOperator.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/github/davidmoten/rx/jdbc/Util.java": [
+     237,
+     238,
+     237,
+     238
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelect.java": [
+     83,
+     97,
+     115,
+     210,
+     442,
+     377,
+     83,
+     97,
+     115,
+     210,
+     442,
+     377
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/tuple/Tuples.java": [
+     10,
+     24,
+     36,
+     48,
+     60,
+     72,
+     86,
+     102,
+     118,
+     25,
+     38,
+     50,
+     62,
+     75,
+     90,
+     106,
+     119,
+     10,
+     24,
+     36,
+     48,
+     60,
+     72,
+     86,
+     102,
+     118,
+     25,
+     38,
+     50,
+     62,
+     75,
+     90,
+     106,
+     119
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectOperation.java": [
+     32,
+     41,
+     62,
+     32,
+     41,
+     62
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectProducer.java": [
+     21,
+     30,
+     21,
+     30
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/QuerySelectOperator.java": [
+     28,
+     41,
+     45,
+     28,
+     41,
+     45
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project rxjava-jdbc: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-011",
+   "image_tag": "davidmoten-rxjava-jdbc-65364623",
+   "repo": "davidmoten/rxjava-jdbc",
+   "fail_sha": "cad18505032acddc70d7fd9f23a6e1224f3a0879",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/github/davidmoten/rx/jdbc/ResultSetCache.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/Util.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromContext.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/tuple/Tuples.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromDataSource.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderSingletonManualCommit.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderPooled.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromUrl.java",
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderAutoCommitting.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/github/davidmoten/rx/jdbc/ResultSetCache.java": [
+     9,
+     31,
+     9,
+     31
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/Util.java": [
+     39,
+     154,
+     169,
+     184,
+     216,
+     274,
+     443,
+     593,
+     614,
+     635,
+     39,
+     154,
+     169,
+     184,
+     216,
+     274,
+     443,
+     593,
+     614,
+     635
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromContext.java": [
+     11,
+     29,
+     11,
+     29
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/tuple/Tuples.java": [
+     11,
+     138,
+     11,
+     138
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromDataSource.java": [
+     8,
+     23,
+     8,
+     23
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderSingletonManualCommit.java": [
+     7,
+     47,
+     7,
+     47
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderPooled.java": [
+     7,
+     82,
+     7,
+     82
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderFromUrl.java": [
+     7,
+     55,
+     7,
+     55
+    ],
+    "src/main/java/com/github/davidmoten/rx/jdbc/ConnectionProviderAutoCommitting.java": [
+     6,
+     34,
+     6,
+     34
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project rxjava-jdbc: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-012",
+   "image_tag": "google-auto-101506035",
+   "repo": "google/auto",
+   "fail_sha": "28722c52329753324ac4615d7aeae85d66c88461",
+   "class": "COMPILE",
+   "error_files": [
+    "build.pom.xml"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-invoker-plugin:1.8:run (integration-test) on project auto-value: 1 build failed. See console output above for details. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "MB-014",
+   "image_tag": "google-closure-compiler-79327095",
+   "repo": "google/closure-compiler",
+   "fail_sha": "5460eff3e6aa0a130b37bf0d12c46c16ba7153b9",
+   "class": "COMPILE",
+   "error_files": [
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/deps/JsFileParser.java",
+    "src/com/google/javascript/jscomp/newtypes/PersistentSet.java",
+    "src/com/google/javascript/jscomp/ReplaceMessagesForChrome.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CheckConformance.java",
+    "src/com/google/debugging/sourcemap/SourceMapConsumerV3.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CompilerExecutor.java",
+    "src/com/google/javascript/jscomp/ReplaceMessages.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/PrintStreamErrorManager.java",
+    "src/com/google/javascript/rhino/TokenUtil.java",
+    "src/com/google/javascript/jscomp/Tracer.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/PerformanceTracker.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/debugging/sourcemap/SourceMapGeneratorV3.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CoverageInstrumentationPass.java",
+    "src/com/google/javascript/jscomp/ResourceLoader.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/OutputCharsetEncoder.java",
+    "src/com/google/javascript/jscomp/newtypes/PersistentMap.java",
+    "src/com/google/javascript/jscomp/AliasStrings.java",
+    "src/com/google/javascript/jscomp/CheckMissingGetCssName.java",
+    "src/com/google/javascript/jscomp/gwt/super/java/util/regex/Pattern.java",
+    "src/com/google/javascript/jscomp/gwt/super/java/util/regex/Matcher.java",
+    "src/com/google/javascript/jscomp/gwt/super/java/util/BitSet.java",
+    "src/com/google/javascript/jscomp/gwt/client/JsCompGwtMain.java",
+    "src/com/google/debugging/sourcemap/SourceMapGeneratorV3.java",
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/ResourceLoader.java",
+    "src/com/google/javascript/jscomp/DiagnosticType.java",
+    "src/com/google/javascript/jscomp/SourceFile.java",
+    "src/com/google/javascript/jscomp/DiagnosticGroups.java",
+    "src/com/google/javascript/jscomp/VariableMap.java",
+    "src/com/google/javascript/jscomp/FileInstrumentationData.java",
+    "src/com/google/javascript/refactoring/SuggestedFix.java",
+    "src/com/google/debugging/sourcemap/SourceMapConsumerFactory.java",
+    "src/com/google/javascript/jscomp/deps/JsFileLineParser.java",
+    "src/com/google/javascript/jscomp/deps/JsFileParser.java",
+    "src/com/google/javascript/jscomp/deps/ClosureBundler.java"
+   ],
+   "line_refs": {
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/deps/JsFileParser.java": [
+     22
+    ],
+    "src/com/google/javascript/jscomp/newtypes/PersistentSet.java": [
+     23
+    ],
+    "src/com/google/javascript/jscomp/ReplaceMessagesForChrome.java": [
+     37
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CheckConformance.java": [
+     23
+    ],
+    "src/com/google/debugging/sourcemap/SourceMapConsumerV3.java": [
+     46
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CompilerExecutor.java": [
+     22
+    ],
+    "src/com/google/javascript/jscomp/ReplaceMessages.java": [
+     36
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/PrintStreamErrorManager.java": [
+     22
+    ],
+    "src/com/google/javascript/rhino/TokenUtil.java": [
+     58
+    ],
+    "src/com/google/javascript/jscomp/Tracer.java": [
+     163
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/PerformanceTracker.java": [
+     25
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/debugging/sourcemap/SourceMapGeneratorV3.java": [
+     23
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/CoverageInstrumentationPass.java": [
+     22
+    ],
+    "src/com/google/javascript/jscomp/ResourceLoader.java": [
+     32
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/OutputCharsetEncoder.java": [
+     22
+    ],
+    "src/com/google/javascript/jscomp/newtypes/PersistentMap.java": [
+     26
+    ],
+    "src/com/google/javascript/jscomp/AliasStrings.java": [
+     49
+    ],
+    "src/com/google/javascript/jscomp/CheckMissingGetCssName.java": [
+     32
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/java/util/regex/Pattern.java": [
+     19,
+     27,
+     33
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/java/util/regex/Matcher.java": [
+     20,
+     29,
+     19,
+     35,
+     54,
+     63,
+     73,
+     80
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/java/util/BitSet.java": [
+     19,
+     20,
+     93,
+     103,
+     103,
+     108,
+     125,
+     134,
+     140,
+     171,
+     171,
+     178,
+     220,
+     225,
+     236,
+     251,
+     257,
+     272,
+     295,
+     327,
+     337,
+     342,
+     365,
+     346,
+     449,
+     605
+    ],
+    "src/com/google/javascript/jscomp/gwt/client/JsCompGwtMain.java": [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     41,
+     22,
+     40,
+     42
+    ],
+    "src/com/google/javascript/jscomp/gwt/super/com/google/javascript/jscomp/ResourceLoader.java": [
+     20,
+     21,
+     28,
+     19,
+     32,
+     35,
+     38,
+     31,
+     34,
+     37
+    ],
+    "src/com/google/debugging/sourcemap/SourceMapGeneratorV3.java": [
+     21,
+     265
+    ],
+    "src/com/google/javascript/jscomp/DiagnosticType.java": [
+     132
+    ],
+    "src/com/google/javascript/jscomp/SourceFile.java": [
+     333,
+     551,
+     565
+    ],
+    "src/com/google/javascript/jscomp/DiagnosticGroups.java": [
+     398
+    ],
+    "src/com/google/javascript/jscomp/VariableMap.java": [
+     98,
+     107
+    ],
+    "src/com/google/javascript/jscomp/FileInstrumentationData.java": [
+     64
+    ],
+    "src/com/google/javascript/refactoring/SuggestedFix.java": [
+     385,
+     386,
+     386
+    ],
+    "src/com/google/debugging/sourcemap/SourceMapConsumerFactory.java": [
+     63,
+     64
+    ],
+    "src/com/google/javascript/jscomp/deps/JsFileLineParser.java": [
+     217,
+     241,
+     244,
+     250,
+     254,
+     258,
+     258
+    ],
+    "src/com/google/javascript/jscomp/deps/JsFileParser.java": [
+     135
+    ],
+    "src/com/google/javascript/jscomp/deps/ClosureBundler.java": [
+     67
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project closure-compiler: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-015",
+   "image_tag": "gwtbootstrap3-gwtbootstrap3-49499232",
+   "repo": "gwtbootstrap3/gwtbootstrap3",
+   "fail_sha": "57440f8a117534690c4edc1250e045fb51c60da9",
+   "class": "COMPILE",
+   "error_files": [
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Form.java"
+   ],
+   "line_refs": {
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Form.java": [
+     39,
+     39
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project gwtbootstrap3: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-016",
+   "image_tag": "igniterealtime-Openfire-316474344",
+   "repo": "igniterealtime/Openfire",
+   "fail_sha": "b91f42415d9a9b7dd40e6e4ff73745957692cfbe",
+   "class": "COMPILE",
+   "error_files": [
+    "src/plugins/jmxweb/src/java/com/javamonitor/openfire/mbeans/DatabasePool.java"
+   ],
+   "line_refs": {
+    "src/plugins/jmxweb/src/java/com/javamonitor/openfire/mbeans/DatabasePool.java": [
+     44,
+     52,
+     60,
+     60,
+     68,
+     76,
+     44,
+     52,
+     60,
+     60,
+     68,
+     76
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project jmxweb: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-017",
+   "image_tag": "junkdog-artemis-odb-72035852",
+   "repo": "junkdog/artemis-odb",
+   "fail_sha": "cf4e951360aea4ecf3102e70b0404ffe4cd62f16",
+   "class": "COMPILE",
+   "error_files": [
+    "artemis/src/main/java/com/artemis/io/SaveFileFormat.java"
+   ],
+   "line_refs": {
+    "artemis/src/main/java/com/artemis/io/SaveFileFormat.java": [
+     7
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:compile (default-compile) on project artemis-odb: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-018",
+   "image_tag": "junkdog-artemis-odb-80146605",
+   "repo": "junkdog/artemis-odb",
+   "fail_sha": "e5755ab9b1df2edd6e2fe1e2d82c97c34971599d",
+   "class": "COMPILE",
+   "error_files": [
+    "artemis/src/main/java/com/artemis/Aspect.java"
+   ],
+   "line_refs": {
+    "artemis/src/main/java/com/artemis/Aspect.java": [
+     284
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:compile (default-compile) on project artemis-odb: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-019",
+   "image_tag": "mybatis-mybatis-3-121933093",
+   "repo": "mybatis/mybatis-3",
+   "fail_sha": "0524f022b6e60dfc983709900495f9809cf0bac2",
+   "class": "COMPILE",
+   "error_files": [
+    "src/test/java/org/apache/ibatis/submitted/enumtypehandler_on_annotation/PersonMapper.java"
+   ],
+   "line_refs": {
+    "src/test/java/org/apache/ibatis/submitted/enumtypehandler_on_annotation/PersonMapper.java": [
+     33,
+     40,
+     47,
+     50,
+     51
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:testCompile (default-testCompile) on project mybatis: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-020",
+   "image_tag": "petergeneric-stdlib-160218990",
+   "repo": "petergeneric/stdlib",
+   "fail_sha": "438602031dbbf132044801d44ab8c082253fd758",
+   "class": "COMPILE",
+   "error_files": [
+    "service-manager/service-manager/src/main/java/com/peterphi/servicemanager/service/rest/ui/impl/RulesUIServiceImpl.java"
+   ],
+   "line_refs": {
+    "service-manager/service-manager/src/main/java/com/peterphi/servicemanager/service/rest/ui/impl/RulesUIServiceImpl.java": [
+     58
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project service-manager: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-021",
+   "image_tag": "petergeneric-stdlib-153529639",
+   "repo": "petergeneric/stdlib",
+   "fail_sha": "7519654a5dcd64389b87efba1ee2d894ed59e155",
+   "class": "COMPILE",
+   "error_files": [
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/resteasy/ResteasyDispatcher.java"
+   ],
+   "line_refs": {
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/resteasy/ResteasyDispatcher.java": [
+     128
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project stdlib-guice-webapp: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-022",
+   "image_tag": "petergeneric-stdlib-151852759",
+   "repo": "petergeneric/stdlib",
+   "fail_sha": "95dd3932ab7f78fb4d7e780f916ab0e7ac26c993",
+   "class": "COMPILE",
+   "error_files": [
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/auth/userprovider/HttpCallUser.java",
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/auth/userprovider/HttpCallJWTUser.java"
+   ],
+   "line_refs": {
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/auth/userprovider/HttpCallUser.java": [
+     65,
+     65
+    ],
+    "guice/webapp/src/main/java/com/peterphi/std/guice/web/rest/auth/userprovider/HttpCallJWTUser.java": [
+     283,
+     283
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project stdlib-guice-webapp: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-023",
+   "image_tag": "pmlopes-yoke-116845673",
+   "repo": "pmlopes/yoke",
+   "fail_sha": "2933fc8340b6976b9b0718a26db33a3121ade05b",
+   "class": "COMPILE",
+   "error_files": [
+    "framework/src/main/java/com/jetdrone/vertx/yoke/middleware/Static.java"
+   ],
+   "line_refs": {
+    "framework/src/main/java/com/jetdrone/vertx/yoke/middleware/Static.java": [
+     142
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.1:compile (default-compile) on project yoke: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-024",
+   "image_tag": "sannies-mp4parser-79847104",
+   "repo": "sannies/mp4parser",
+   "fail_sha": "b20eb03aa8258c7015e501a81130262c437cce15",
+   "class": "COMPILE",
+   "error_files": [
+    "isoparser/src/main/java/com/googlecode/mp4parser/authoring/tracks/ttml/TtmlTrackImpl.java"
+   ],
+   "line_refs": {
+    "isoparser/src/main/java/com/googlecode/mp4parser/authoring/tracks/ttml/TtmlTrackImpl.java": [
+     219,
+     221
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.3.2:compile (default-compile) on project isoparser: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-025",
+   "image_tag": "sannies-mp4parser-110354895",
+   "repo": "sannies/mp4parser",
+   "fail_sha": "ca853b726e61355a8cf5b63f0a3ca6d90e7d5332",
+   "class": "COMPILE",
+   "error_files": [
+    "muxer/src/test/java/org/mp4parser/muxer/tracks/H264TrackImplTest.java"
+   ],
+   "line_refs": {
+    "muxer/src/test/java/org/mp4parser/muxer/tracks/H264TrackImplTest.java": [
+     39
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.2:testCompile (default-testCompile) on project muxer: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-026",
+   "image_tag": "square-okio-201546728",
+   "repo": "square/okio",
+   "fail_sha": "aae7a847035401e51c6815f611e830b834df6b10",
+   "class": "COMPILE",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project benchmarks: Compilation failure -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "MB-027",
+   "image_tag": "square-okio-53590049",
+   "repo": "square/okio",
+   "fail_sha": "ffc28d67927d01c2900f3646710e564fc945cd7a",
+   "class": "COMPILE",
+   "error_files": [
+    "okio/src/main/java/okio/Buffer.java"
+   ],
+   "line_refs": {
+    "okio/src/main/java/okio/Buffer.java": [
+     457,
+     513,
+     457,
+     513
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.0:compile (default-compile) on project okio: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-028",
+   "image_tag": "swagger-api-swagger-core-265204530",
+   "repo": "swagger-api/swagger-core",
+   "fail_sha": "bc6c9a00d1f73f6b28cba584fc5cf188253cbb99",
+   "class": "COMPILE",
+   "error_files": [
+    "modules/swagger-core/src/main/java/io/swagger/util/ParameterProcessor.java"
+   ],
+   "line_refs": {
+    "modules/swagger-core/src/main/java/io/swagger/util/ParameterProcessor.java": [
+     321,
+     321,
+     321,
+     321
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.6.1:compile (default-compile) on project swagger-core: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-029",
+   "image_tag": "tananaev-traccar-94037390",
+   "repo": "traccar/traccar",
+   "fail_sha": "416ea87605b13f329430fbbb6a4aa1c002086514",
+   "class": "COMPILE",
+   "error_files": [
+    "src/org/traccar/api/CORSResponseFilter.java"
+   ],
+   "line_refs": {
+    "src/org/traccar/api/CORSResponseFilter.java": [
+     23
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.3:compile (default-compile) on project traccar: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-030",
+   "image_tag": "twilio-twilio-java-250536511",
+   "repo": "twilio/twilio-java",
+   "fail_sha": "1d669fc03b23fb1416d2af0b9a01792a8b2f56b8",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/twilio/http/NetworkHttpClient.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/twilio/http/NetworkHttpClient.java": [
+     63
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.5:compile (default-compile) on project twilio: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-031",
+   "image_tag": "twilio-twilio-java-266079633",
+   "repo": "twilio/twilio-java",
+   "fail_sha": "6bf2d1f7508619f0c62d4beda69084cc599e1360",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/twilio/http/NetworkHttpClient.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/twilio/http/NetworkHttpClient.java": [
+     65
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.5:compile (default-compile) on project twilio: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-033",
+   "image_tag": "twilio-twilio-java-257036523",
+   "repo": "twilio/twilio-java",
+   "fail_sha": "7b25b9aacfed3b557ac11749bbdb91732143a6a1",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/twilio/Preview.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/twilio/Preview.java": [
+     1,
+     1
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.5:compile (default-compile) on project twilio: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-036",
+   "image_tag": "vkostyukov-la4j-44960460",
+   "repo": "vkostyukov/la4j",
+   "fail_sha": "061de4cad70be5114f0b9cb5491e9c75c0b6ad11",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/org/la4j/factory/CompressedFactory.java",
+    "src/main/java/org/la4j/linear/SeidelSolver.java",
+    "src/main/java/org/la4j/factory/BasicFactory.java",
+    "src/main/java/org/la4j/factory/Basic1DFactory.java",
+    "src/main/java/org/la4j/vector/sparse/CompressedVector.java",
+    "src/main/java/org/la4j/matrix/sparse/CRSMatrix.java",
+    "src/main/java/org/la4j/matrix/sparse/AbstractCompressedMatrix.java",
+    "src/main/java/org/la4j/matrix/AbstractMatrix.java",
+    "src/main/java/org/la4j/vector/source/LoopbackVectorSource.java",
+    "src/main/java/org/la4j/matrix/dense/AbstractBasicMatrix.java",
+    "src/main/java/org/la4j/io/VectorStream.java",
+    "src/main/java/org/la4j/linear/LeastSquaresSolver.java",
+    "src/main/java/org/la4j/decomposition/SingularValueDecompositor.java",
+    "src/main/java/org/la4j/decomposition/QRDecompositor.java",
+    "src/main/java/org/la4j/decomposition/RawQRDecompositor.java",
+    "src/main/java/org/la4j/matrix/Matrices.java",
+    "src/main/java/org/la4j/factory/Basic2DFactory.java",
+    "src/main/java/org/la4j/factory/CRSFactory.java",
+    "src/main/java/org/la4j/linear/SweepSolver.java",
+    "src/main/java/org/la4j/decomposition/CholeskyDecompositor.java",
+    "src/main/java/org/la4j/io/MatrixStream.java",
+    "src/main/java/org/la4j/io/SymbolSeparatedStream.java",
+    "src/main/java/org/la4j/decomposition/LUDecompositor.java",
+    "src/main/java/org/la4j/decomposition/RawLUDecompositor.java",
+    "src/main/java/org/la4j/linear/GaussianSolver.java",
+    "src/main/java/org/la4j/vector/dense/BasicVector.java",
+    "src/main/java/org/la4j/vector/source/StreamVectorSource.java",
+    "src/main/java/org/la4j/linear/LeastNormSolver.java",
+    "src/main/java/org/la4j/vector/source/RandomVectorSource.java",
+    "src/main/java/org/la4j/factory/CCSFactory.java",
+    "src/main/java/org/la4j/vector/Vectors.java",
+    "src/main/java/org/la4j/linear/JacobiSolver.java",
+    "src/main/java/org/la4j/linear/SquareRootSolver.java",
+    "src/main/java/org/la4j/inversion/GaussJordanInverter.java",
+    "src/main/java/org/la4j/linear/ForwardBackSubstitutionSolver.java",
+    "src/main/java/org/la4j/vector/source/ArrayVectorSource.java",
+    "src/main/java/org/la4j/io/MatrixMarketStream.java",
+    "src/main/java/org/la4j/decomposition/EigenDecompositor.java",
+    "src/main/java/org/la4j/vector/AbstractVector.java"
+   ],
+   "line_refs": {
+    "src/main/java/org/la4j/factory/CompressedFactory.java": [
+     32,
+     28
+    ],
+    "src/main/java/org/la4j/linear/SeidelSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/factory/BasicFactory.java": [
+     28,
+     31
+    ],
+    "src/main/java/org/la4j/factory/Basic1DFactory.java": [
+     32
+    ],
+    "src/main/java/org/la4j/vector/sparse/CompressedVector.java": [
+     38
+    ],
+    "src/main/java/org/la4j/matrix/sparse/CRSMatrix.java": [
+     33
+    ],
+    "src/main/java/org/la4j/matrix/sparse/AbstractCompressedMatrix.java": [
+     24
+    ],
+    "src/main/java/org/la4j/matrix/AbstractMatrix.java": [
+     39
+    ],
+    "src/main/java/org/la4j/vector/source/LoopbackVectorSource.java": [
+     27
+    ],
+    "src/main/java/org/la4j/matrix/dense/AbstractBasicMatrix.java": [
+     24
+    ],
+    "src/main/java/org/la4j/io/VectorStream.java": [
+     26
+    ],
+    "src/main/java/org/la4j/linear/LeastSquaresSolver.java": [
+     26
+    ],
+    "src/main/java/org/la4j/decomposition/SingularValueDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/decomposition/QRDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/decomposition/RawQRDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/matrix/Matrices.java": [
+     29,
+     32,
+     33
+    ],
+    "src/main/java/org/la4j/factory/Basic2DFactory.java": [
+     32
+    ],
+    "src/main/java/org/la4j/factory/CRSFactory.java": [
+     34
+    ],
+    "src/main/java/org/la4j/linear/SweepSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/decomposition/CholeskyDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/io/MatrixStream.java": [
+     26
+    ],
+    "src/main/java/org/la4j/io/SymbolSeparatedStream.java": [
+     31
+    ],
+    "src/main/java/org/la4j/decomposition/LUDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/decomposition/RawLUDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/linear/GaussianSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/vector/dense/BasicVector.java": [
+     34
+    ],
+    "src/main/java/org/la4j/vector/source/StreamVectorSource.java": [
+     30
+    ],
+    "src/main/java/org/la4j/linear/LeastNormSolver.java": [
+     26
+    ],
+    "src/main/java/org/la4j/vector/source/RandomVectorSource.java": [
+     27
+    ],
+    "src/main/java/org/la4j/factory/CCSFactory.java": [
+     35
+    ],
+    "src/main/java/org/la4j/vector/Vectors.java": [
+     39,
+     40,
+     41,
+     42
+    ],
+    "src/main/java/org/la4j/linear/JacobiSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/linear/SquareRootSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/inversion/GaussJordanInverter.java": [
+     25
+    ],
+    "src/main/java/org/la4j/linear/ForwardBackSubstitutionSolver.java": [
+     26
+    ],
+    "src/main/java/org/la4j/vector/source/ArrayVectorSource.java": [
+     25
+    ],
+    "src/main/java/org/la4j/io/MatrixMarketStream.java": [
+     33
+    ],
+    "src/main/java/org/la4j/decomposition/EigenDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/vector/AbstractVector.java": [
+     609,
+     504,
+     497,
+     467,
+     448,
+     443,
+     438,
+     397,
+     354,
+     344,
+     374,
+     333,
+     285,
+     273,
+     74,
+     251,
+     223,
+     212,
+     199,
+     167,
+     156,
+     143,
+     126,
+     112,
+     91,
+     79,
+     55,
+     57,
+     112,
+     114,
+     126,
+     128,
+     143,
+     145,
+     156,
+     158,
+     167,
+     199,
+     212,
+     214,
+     223,
+     251,
+     273,
+     285,
+     333,
+     335,
+     344,
+     354,
+     374,
+     376,
+     397,
+     398,
+     438,
+     439,
+     448,
+     497
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.5.1:compile (default-compile) on project la4j: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-037",
+   "image_tag": "vkostyukov-la4j-45524421",
+   "repo": "vkostyukov/la4j",
+   "fail_sha": "64a181e9448519c44c759644ecab8b28cb5ad53b",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/org/la4j/factory/BasicFactory.java",
+    "src/main/java/org/la4j/factory/Basic1DFactory.java",
+    "src/main/java/org/la4j/io/VectorStream.java",
+    "src/main/java/org/la4j/decomposition/QRDecompositor.java",
+    "src/main/java/org/la4j/decomposition/RawQRDecompositor.java",
+    "src/main/java/org/la4j/decomposition/SingularValueDecompositor.java",
+    "src/main/java/org/la4j/factory/Basic2DFactory.java",
+    "src/main/java/org/la4j/linear/SweepSolver.java",
+    "src/main/java/org/la4j/decomposition/CholeskyDecompositor.java",
+    "src/main/java/org/la4j/decomposition/LUDecompositor.java",
+    "src/main/java/org/la4j/decomposition/RawLUDecompositor.java",
+    "src/main/java/org/la4j/linear/GaussianSolver.java",
+    "src/main/java/org/la4j/vector/dense/BasicVector.java",
+    "src/main/java/org/la4j/vector/source/RandomVectorSource.java",
+    "src/main/java/org/la4j/factory/CompressedFactory.java",
+    "src/main/java/org/la4j/factory/CCSFactory.java",
+    "src/main/java/org/la4j/linear/SquareRootSolver.java",
+    "src/main/java/org/la4j/linear/ForwardBackSubstitutionSolver.java",
+    "src/main/java/org/la4j/vector/source/ArrayVectorSource.java",
+    "src/main/java/org/la4j/decomposition/EigenDecompositor.java",
+    "src/main/java/org/la4j/linear/SeidelSolver.java",
+    "src/main/java/org/la4j/vector/sparse/CompressedVector.java",
+    "src/main/java/org/la4j/vector/source/LoopbackVectorSource.java",
+    "src/main/java/org/la4j/linear/LeastSquaresSolver.java",
+    "src/main/java/org/la4j/factory/CRSFactory.java",
+    "src/main/java/org/la4j/io/SymbolSeparatedStream.java",
+    "src/main/java/org/la4j/vector/source/StreamVectorSource.java",
+    "src/main/java/org/la4j/linear/LeastNormSolver.java",
+    "src/main/java/org/la4j/vector/Vectors.java",
+    "src/main/java/org/la4j/linear/JacobiSolver.java",
+    "src/main/java/org/la4j/inversion/GaussJordanInverter.java",
+    "src/main/java/org/la4j/io/MatrixMarketStream.java",
+    "src/main/java/org/la4j/decomposition/MatrixDecompositor.java",
+    "src/main/java/org/la4j/matrix/Matrix.java",
+    "src/main/java/org/la4j/vector/Vector.java",
+    "src/main/java/org/la4j/linear/LinearSystemSolver.java",
+    "src/main/java/org/la4j/inversion/MatrixInverter.java",
+    "src/main/java/org/la4j/matrix/operation/MatrixOperation.java",
+    "src/main/java/org/la4j/vector/AbstractVector.java",
+    "src/main/java/org/la4j/matrix/sparse/CCSMatrix.java",
+    "src/main/java/org/la4j/matrix/sparse/CRSMatrix.java",
+    "src/main/java/org/la4j/io/MatrixStream.java",
+    "src/main/java/org/la4j/linear/AbstractSolver.java",
+    "src/main/java/org/la4j/decomposition/AbstractDecompositor.java"
+   ],
+   "line_refs": {
+    "src/main/java/org/la4j/factory/BasicFactory.java": [
+     28,
+     31
+    ],
+    "src/main/java/org/la4j/factory/Basic1DFactory.java": [
+     32
+    ],
+    "src/main/java/org/la4j/io/VectorStream.java": [
+     26
+    ],
+    "src/main/java/org/la4j/decomposition/QRDecompositor.java": [
+     24,
+     51,
+     57,
+     76
+    ],
+    "src/main/java/org/la4j/decomposition/RawQRDecompositor.java": [
+     24,
+     35,
+     55,
+     58,
+     71
+    ],
+    "src/main/java/org/la4j/decomposition/SingularValueDecompositor.java": [
+     24,
+     54,
+     85,
+     90,
+     93,
+     96,
+     112,
+     139,
+     144,
+     147,
+     150,
+     160,
+     170,
+     221,
+     226,
+     229,
+     260,
+     449,
+     473,
+     517
+    ],
+    "src/main/java/org/la4j/factory/Basic2DFactory.java": [
+     31
+    ],
+    "src/main/java/org/la4j/linear/SweepSolver.java": [
+     24,
+     44,
+     75,
+     78
+    ],
+    "src/main/java/org/la4j/decomposition/CholeskyDecompositor.java": [
+     24,
+     53
+    ],
+    "src/main/java/org/la4j/decomposition/LUDecompositor.java": [
+     24,
+     50
+    ],
+    "src/main/java/org/la4j/decomposition/RawLUDecompositor.java": [
+     24,
+     35,
+     50,
+     68
+    ],
+    "src/main/java/org/la4j/linear/GaussianSolver.java": [
+     24,
+     45,
+     49,
+     98
+    ],
+    "src/main/java/org/la4j/vector/dense/BasicVector.java": [
+     33
+    ],
+    "src/main/java/org/la4j/vector/source/RandomVectorSource.java": [
+     27
+    ],
+    "src/main/java/org/la4j/factory/CompressedFactory.java": [
+     28,
+     32
+    ],
+    "src/main/java/org/la4j/factory/CCSFactory.java": [
+     35
+    ],
+    "src/main/java/org/la4j/linear/SquareRootSolver.java": [
+     24
+    ],
+    "src/main/java/org/la4j/linear/ForwardBackSubstitutionSolver.java": [
+     26
+    ],
+    "src/main/java/org/la4j/vector/source/ArrayVectorSource.java": [
+     25
+    ],
+    "src/main/java/org/la4j/decomposition/EigenDecompositor.java": [
+     24
+    ],
+    "src/main/java/org/la4j/linear/SeidelSolver.java": [
+     24,
+     51,
+     58
+    ],
+    "src/main/java/org/la4j/vector/sparse/CompressedVector.java": [
+     38
+    ],
+    "src/main/java/org/la4j/vector/source/LoopbackVectorSource.java": [
+     27
+    ],
+    "src/main/java/org/la4j/linear/LeastSquaresSolver.java": [
+     26,
+     52,
+     65,
+     77,
+     82,
+     85
+    ],
+    "src/main/java/org/la4j/factory/CRSFactory.java": [
+     34
+    ],
+    "src/main/java/org/la4j/io/SymbolSeparatedStream.java": [
+     31,
+     60,
+     64,
+     109,
+     113,
+     123,
+     131,
+     140
+    ],
+    "src/main/java/org/la4j/vector/source/StreamVectorSource.java": [
+     30
+    ],
+    "src/main/java/org/la4j/linear/LeastNormSolver.java": [
+     26,
+     45,
+     48,
+     48,
+     49
+    ],
+    "src/main/java/org/la4j/vector/Vectors.java": [
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "src/main/java/org/la4j/linear/JacobiSolver.java": [
+     24,
+     52,
+     59
+    ],
+    "src/main/java/org/la4j/inversion/GaussJordanInverter.java": [
+     25
+    ],
+    "src/main/java/org/la4j/io/MatrixMarketStream.java": [
+     33
+    ],
+    "src/main/java/org/la4j/decomposition/MatrixDecompositor.java": [
+     49
+    ],
+    "src/main/java/org/la4j/matrix/Matrix.java": [
+     28,
+     36,
+     21,
+     20,
+     20
+    ],
+    "src/main/java/org/la4j/vector/Vector.java": [
+     32
+    ],
+    "src/main/java/org/la4j/linear/LinearSystemSolver.java": [
+     51
+    ],
+    "src/main/java/org/la4j/inversion/MatrixInverter.java": [
+     37
+    ],
+    "src/main/java/org/la4j/matrix/operation/MatrixOperation.java": [
+     24,
+     33,
+     24,
+     24,
+     33
+    ],
+    "src/main/java/org/la4j/vector/AbstractVector.java": [
+     613,
+     471,
+     464,
+     434,
+     413,
+     373,
+     330,
+     320,
+     350,
+     309,
+     261,
+     249,
+     74,
+     239,
+     211,
+     200,
+     187,
+     176,
+     165,
+     152,
+     132,
+     118,
+     94,
+     79,
+     55,
+     57,
+     118,
+     120,
+     132,
+     134,
+     152,
+     154,
+     165,
+     167,
+     176,
+     178,
+     187,
+     200,
+     202,
+     211,
+     239,
+     240,
+     249,
+     261,
+     309,
+     311,
+     320,
+     330
+    ],
+    "src/main/java/org/la4j/matrix/sparse/CCSMatrix.java": [
+     820,
+     37,
+     308,
+     321,
+     403,
+     416,
+     528
+    ],
+    "src/main/java/org/la4j/matrix/sparse/CRSMatrix.java": [
+     832,
+     37,
+     307,
+     319,
+     385,
+     418,
+     431,
+     539
+    ],
+    "src/main/java/org/la4j/io/MatrixStream.java": [
+     26,
+     50
+    ],
+    "src/main/java/org/la4j/linear/AbstractSolver.java": [
+     46
+    ],
+    "src/main/java/org/la4j/decomposition/AbstractDecompositor.java": [
+     40
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.5.1:compile (default-compile) on project la4j: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-038",
+   "image_tag": "wmixvideo-nfe-134898762",
+   "repo": "wmixvideo/nfe",
+   "fail_sha": "6b374cab4ad19f6074286db2d82213f1bd15b999",
+   "class": "COMPILE",
+   "error_files": [
+    "src/main/java/com/fincatto/nfe310/webservices/WSFacade.java"
+   ],
+   "line_refs": {
+    "src/main/java/com/fincatto/nfe310/webservices/WSFacade.java": [
+     59,
+     63,
+     59,
+     63
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.0:compile (default-compile) on project nfe: Compilation failure: Compilation failure:"
+   ]
+  },
+  {
+   "task_id": "MB-039",
+   "image_tag": "zxing-zxing-139981065",
+   "repo": "zxing/zxing",
+   "fail_sha": "08e5431d995a88d443c06406520e62e2e0d02034",
+   "class": "COMPILE",
+   "error_files": [
+    "core/src/main/java/com/google/zxing/pdf417/decoder/ec/ModulusGF.java"
+   ],
+   "line_refs": {
+    "core/src/main/java/com/google/zxing/pdf417/decoder/ec/ModulusGF.java": [
+     46,
+     46
+    ]
+   },
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.5.1:compile (default-compile) on project core: Compilation failure"
+   ]
+  },
+  {
+   "task_id": "MB-040",
+   "image_tag": "apache-commons-lang-372881624",
+   "repo": "apache/commons-lang",
+   "fail_sha": "93d77865b2e84ab16177f93da182e9c5fc669732",
+   "class": "PLUGIN",
+   "error_files": [
+    "src/main/java/org/apache/commons/lang3/StringUtils.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:3.0.0:javadoc (default-cli) on project commons-lang3: An error has occurred in Javadoc report generation:"
+   ]
+  },
+  {
+   "task_id": "MB-041",
+   "image_tag": "gwtbootstrap3-gwtbootstrap3-92837483",
+   "repo": "gwtbootstrap3/gwtbootstrap3",
+   "fail_sha": "4f5e4e495297d264a77baecb62ff188c8a34a11a",
+   "class": "PLUGIN",
+   "error_files": [
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Affix.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Alert.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/button/AbstractToggleButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/button/AbstractButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Badge.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Button.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/AbstractButtonGroup.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ButtonGroup.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ButtonToolBar.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Carousel.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/CheckBox.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/CheckBoxButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Code.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Column.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/DropDown.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/DropDownHeader.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/DropDownMenu.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/form/AbstractForm.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/FormLabel.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Heading.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/InlineCheckBox.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/InlineRadio.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/InputGroupAddon.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/InputGroupButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Label.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ListDropDown.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Modal.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/PageHeader.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Pagination.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Pre.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Radio.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/RadioButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ScrollSpy.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/SimpleCheckBox.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/SimpleRadioButton.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/SuggestBox.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/TabContent.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/TabListItem.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/TabPane.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/TabPanel.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/TextArea.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ThumbnailLink.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/ThumbnailPanel.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Tooltip.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/VerticalButtonGroup.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/Well.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/ValueBoxBase.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/helper/EnumHelper.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/base/helper/StyleHelper.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/form/error/DefaultErrorHandler.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/html/Text.java",
+    "gwtbootstrap3/src/main/java/org/gwtbootstrap3/client/ui/html/UnorderedList.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:2.10.3:javadoc (attach-javadocs) on project gwtbootstrap3: An error has occurred in JavaDocs report generation:"
+   ]
+  },
+  {
+   "task_id": "MB-043",
+   "image_tag": "igniterealtime-Openfire-302127000",
+   "repo": "igniterealtime/Openfire",
+   "fail_sha": "18f387d48fa2b2d7335fa7d1826a682a68a2d97a",
+   "class": "PLUGIN",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.eclipse.jetty:jetty-jspc-maven-plugin:9.2.14.v20151106:jspc (jspc) on project webadmin: Failure processing jsps: org.apache.jasper.JasperException: Unable to compile class for JSP:"
+   ]
+  },
+  {
+   "task_id": "MB-045",
+   "image_tag": "swagger-api-swagger-core-232498510",
+   "repo": "swagger-api/swagger-core",
+   "fail_sha": "dc766c49b7326a493857b5cce6db0d7aab174e6b",
+   "class": "PLUGIN",
+   "error_files": [
+    "modules/swagger-annotations/target/invoker/maven-javadoc-plugin1112048396.txt"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:2.7:jar (attach-javadocs) on project swagger-annotations: MavenReportException: Error while creating archive:"
+   ]
+  },
+  {
+   "task_id": "MB-046",
+   "image_tag": "wmixvideo-nfe-150897092",
+   "repo": "wmixvideo/nfe",
+   "fail_sha": "12c8a862172bb697d54268935005e83c52e89481",
+   "class": "PLUGIN",
+   "error_files": [
+    "src/main/java/com/fincatto/nfe310/classes/NFAutorizador31.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoICMSTotal.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS00.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS10.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS20.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS30.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS51.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS70.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMS90.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMSPartilhado.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMSSN101.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMSSN201.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMSSN202.java",
+    "src/main/java/com/fincatto/nfe310/classes/nota/NFNotaInfoItemImpostoICMSSN900.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-javadoc-plugin:2.9.1:jar (attach-javadocs) on project nfe: MavenReportException: Error while creating archive:"
+   ]
+  },
+  {
+   "task_id": "MB-049",
+   "image_tag": "brettwooldridge-HikariCP-158059986",
+   "repo": "brettwooldridge/HikariCP",
+   "fail_sha": "ac04728807e5e2567016cba75dbccfed6db744f5",
+   "class": "TOOLCHAIN",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.19.1:test (default-test) on project HikariCP-java7: Execution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:2.19.1:test failed: java.lang.UnsupportedClassVersionError: org/hibernate/service/UnknownUnwrapTypeException : Unsupported major.minor version 52.0 -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "MB-050",
+   "image_tag": "tananaev-traccar-221926468",
+   "repo": "traccar/traccar",
+   "fail_sha": "15f3258905e964ab3b23d9c11fde4a1946ef10b0",
+   "class": "TOOLCHAIN",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:2.12.4:test (default-test) on project traccar: There are test failures."
+   ]
+  },
+  {
+   "task_id": "MB-051",
+   "image_tag": "vkostyukov-la4j-45918822",
+   "repo": "vkostyukov/la4j",
+   "fail_sha": "c045d7b0b31669b87b497b54ad07447d01c90459",
+   "class": "TOOLCHAIN",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.5.1:compile (default-compile) on project la4j: Compilation failure"
+   ]
+  }
+ ]
+}
