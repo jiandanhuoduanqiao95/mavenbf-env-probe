@@ -8,6 +8,8 @@ on:
 
 # Verify many patches in one run: the same steps as patch-verify.yml (apply policy v2), one matrix
 # job per patch, all artifacts merged into one at the end so the controller downloads once.
+# The one intended difference from patch-verify.yml: the artifact is named after matrix.label, not
+# inputs.label.
 # The manifest is produced locally by pipeline/verify_batch.py and committed to the repository.
 
 jobs:
@@ -203,7 +205,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: patch-verify-${{ inputs.label }}
+          name: patch-verify-${{ matrix.label }}
           path: |
             patch.diff
             dry-run.log
