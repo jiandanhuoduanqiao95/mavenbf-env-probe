@@ -67,6 +67,9 @@ jobs:
           docker ps --filter name=pcheck
           docker cp patch.diff pcheck:/tmp/model.patch
 
+      # Apply policy v2: strict `git apply` first (it reads the whole git diff format, including a
+      # pure rename); GNU patch with --fuzz=3 only as a fallback, and the mode used is recorded.
+      # v1 tried GNU patch first and rejected three correct rename patches as "Only garbage".
       - name: dry-run
         run: |
           set +e
@@ -75,38 +78,41 @@ jobs:
             cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null
             if [ $? -ne 0 ]; then echo "APPLY_CD_FAILED=1"; exit 0; fi
             echo "TREE=$PWD"
-            if command -v patch >/dev/null 2>&1; then
-              echo "TOOL=patch"
-              patch -p1 --dry-run < /tmp/model.patch
-              echo "DRY_EXIT=$?"
-            else
-              echo "TOOL=git-apply"
-              git apply -p1 --check /tmp/model.patch 2>&1
-              echo "DRY_EXIT=$?"
+            if command -v git >/dev/null 2>&1; then echo "GIT_PRESENT=yes"; else echo "GIT_PRESENT=no"; fi
+            mode=none
+            if command -v git >/dev/null 2>&1; then
+              echo "--- git apply --check (strict, policy v2) ---"
+              git -c "safe.directory=*" apply --check --recount -p1 /tmp/model.patch 2>&1 && mode=strict
             fi
+            if [ "$mode" = none ] && command -v patch >/dev/null 2>&1; then
+              echo "--- patch --dry-run --fuzz=3 (fallback, policy v2) ---"
+              patch -p1 --dry-run --fuzz=3 --batch --forward < /tmp/model.patch 2>&1 && mode=fuzz
+            fi
+            echo "APPLY_MODE=$mode"
+            echo "DRY_EXIT=$([ "$mode" != none ] && echo 0 || echo 1)"
           ' 2>&1)
           echo "$dry_out" | tail -25
           echo "$dry_out" > dry-run.log
-          tool=$(printf '%s' "$dry_out" | grep -a -oE 'TOOL=[a-z-]+' | head -1 | cut -d= -f2)
+          mode=$(printf '%s' "$dry_out" | grep -a -oE 'APPLY_MODE=[a-z]+' | tail -1 | cut -d= -f2)
           dry=$(printf '%s' "$dry_out" | grep -a -oE 'DRY_EXIT=-?[0-9]+' | tail -1 | cut -d= -f2)
-          echo "APPLY_TOOL=${tool:-unknown}" >> "$GITHUB_ENV"
+          gitp=$(printf '%s' "$dry_out" | grep -a -oE 'GIT_PRESENT=[a-z]+' | head -1 | cut -d= -f2)
+          echo "APPLY_MODE=${mode:-unknown}" >> "$GITHUB_ENV"
+          echo "GIT_PRESENT=${gitp:-unknown}" >> "$GITHUB_ENV"
           echo "DRY_EXIT=${dry:-none}" >> "$GITHUB_ENV"
-          echo "tool=$tool dry_exit=$dry"
+          echo "apply_mode=$mode git_present=$gitp dry_exit=$dry"
 
       - name: apply
         if: env.DRY_EXIT == '0'
         run: |
           set +e
-          ap_out=$(docker exec pcheck /bin/bash -lc '
+          ap_out=$(docker exec -e APPLY_MODE_IN="$APPLY_MODE" pcheck /bin/bash -lc '
             set +e
             cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null
-            if command -v patch >/dev/null 2>&1; then
-              patch -p1 < /tmp/model.patch
-              echo "APPLY_EXIT=$?"
-            else
-              git apply -p1 /tmp/model.patch 2>&1
-              echo "APPLY_EXIT=$?"
-            fi
+            case "$APPLY_MODE_IN" in
+              strict) git -c "safe.directory=*" apply --recount -p1 /tmp/model.patch 2>&1; echo "APPLY_EXIT=$?";;
+              fuzz)   patch -p1 --fuzz=3 --batch --forward < /tmp/model.patch 2>&1; echo "APPLY_EXIT=$?";;
+              *)      echo "APPLY_MODE_IN=$APPLY_MODE_IN"; echo "APPLY_EXIT=99";;
+            esac
           ' 2>&1)
           echo "$ap_out" | tail -15
           echo "$ap_out" > apply.log
@@ -164,6 +170,9 @@ jobs:
             echo "image=${IMAGE:-none}"
             echo "patch_sha256=${PATCH_SHA256:-none}"
             echo "dry_exit=${DRY_EXIT:-none}"
+            echo "apply_policy=v2-git-apply-first"
+            echo "apply_mode=${APPLY_MODE:-none}"
+            echo "git_present=${GIT_PRESENT:-none}"
             echo "apply_exit=${APPLY_EXIT:-none}"
             echo "apply_tool=${APPLY_TOOL:-none}"
             echo "cp_exit=${CP_EXIT:-none}"
