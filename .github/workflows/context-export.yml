@@ -29,7 +29,7 @@ jobs:
           curl -sS -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/$MANIFEST?ref=main" -o manifest.json
           jq -e '.tasks | length' manifest.json
-          matrix=$(jq -c '[.tasks[] | {task_id, image_tag, error_files: (.error_files | join("\n"))}]' manifest.json)
+          matrix=$(jq -c '{include: [.tasks[] | {task_id, image_tag, error_files: (.error_files | join("\n"))}]}' manifest.json)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "tasks=$(echo "$matrix" | jq length)"
 
