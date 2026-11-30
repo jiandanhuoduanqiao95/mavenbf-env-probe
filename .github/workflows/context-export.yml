@@ -1,0 +1,148 @@
+name: context-export
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path of the manifest JSON in this repository, e.g. context/manifest-2026-11-30.json"
+        required: true
+
+# Copy the context of each task out of its failed BugSwarm image: the files named in the build
+# errors, every pom.xml of the source tree, the text files next to the error files, and a listing
+# of the tree. The model is then given what the build actually saw. Pilot v1 showed why that
+# matters: the GitHub content of the failed commit differs from the image tree (12 patches applied
+# on one and not on the other).
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - name: matrix from the manifest
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          curl -sS -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/${{ github.repository }}/contents/$MANIFEST?ref=main" -o manifest.json
+          jq -e '.tasks | length' manifest.json
+          matrix=$(jq -c '[.tasks[] | {task_id, image_tag, error_files: (.error_files | join("\n"))}]' manifest.json)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "tasks=$(echo "$matrix" | jq length)"
+
+  export:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      TAG: ${{ matrix.image_tag }}
+      TASK: ${{ matrix.task_id }}
+      ERROR_FILES: ${{ matrix.error_files }}
+    steps:
+      - name: pull (cached then fallback)
+        run: |
+          set +e
+          echo "--- cached ---"
+          docker pull bugswarm/cached-images:$TAG
+          c=$?
+          echo "cached_exit=$c"
+          img=""
+          if [ "$c" -eq 0 ]; then
+            img="bugswarm/cached-images:$TAG"
+          else
+            echo "--- fallback ---"
+            docker pull bugswarm/images:$TAG
+            f=$?
+            echo "fallback_exit=$f"
+            if [ "$f" -eq 0 ]; then
+              img="bugswarm/images:$TAG"
+            fi
+          fi
+          if [ -z "$img" ]; then
+            echo "PULL_FAILED tag=$TAG"
+            exit 1
+          fi
+          echo "IMAGE=$img" >> "$GITHUB_ENV"
+
+      - name: copy files out of the failed tree
+        run: |
+          set +e
+          docker run -d --privileged --name xport "$IMAGE" sleep 3600
+          docker exec -e WANTED="$ERROR_FILES" xport /bin/bash -lc '
+            set +e
+            cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null
+            if [ $? -ne 0 ]; then echo "TREE_NOT_FOUND"; exit 3; fi
+            echo "TREE=$PWD"
+            find . -type f -not -path "./.git/*" -not -path "*/target/*" | sort | head -20000 > /tmp/tree.txt
+            echo "TREE_FILES=$(wc -l < /tmp/tree.txt)"
+            printf "%s\n" "$WANTED" | sed "/^$/d" > /tmp/wanted.txt
+            : > /tmp/found.txt; : > /tmp/missing.txt
+            while IFS= read -r f; do
+              if [ -f "$f" ]; then printf "%s\n" "$f" >> /tmp/found.txt; else printf "%s\n" "$f" >> /tmp/missing.txt; fi
+            done < /tmp/wanted.txt
+            echo "WANTED=$(wc -l < /tmp/wanted.txt) FOUND=$(wc -l < /tmp/found.txt) MISSING=$(wc -l < /tmp/missing.txt)"
+            find . -name pom.xml -not -path "./.git/*" -not -path "*/target/*" 2>/dev/null | head -200 | sed "s#^\./##" >> /tmp/found.txt
+            sed "s#^\./##" /tmp/found.txt | xargs -r -n 1 dirname 2>/dev/null | sort -u > /tmp/dirs.txt
+            while IFS= read -r d; do
+              find "$d" -maxdepth 1 -type f -size -400k \( -name "*.java" -o -name "*.xml" -o -name "*.properties" -o -name "*.kt" -o -name "*.scala" -o -name "*.groovy" -o -name "*.yaml" -o -name "*.yml" -o -name "*.txt" -o -name "*.md" -o -name "*.json" -o -name "*.gradle" \) 2>/dev/null | sed "s#^\./##" | head -60
+            done < /tmp/dirs.txt >> /tmp/found.txt
+            sed "s#^\./##" /tmp/found.txt | sort -u > /tmp/list.txt
+            echo "LIST_FILES=$(wc -l < /tmp/list.txt)"
+            tar -cf /tmp/files.tar --ignore-failed-read -T /tmp/list.txt
+            echo "TAR_EXIT=$? IN_TAR=$(tar -tf /tmp/files.tar | wc -l)"
+            echo "--- error files not in the image tree ---"; cat /tmp/missing.txt
+            echo "--- git state of the tree ---"
+            if command -v git >/dev/null 2>&1 && [ -d .git ]; then
+              git -c "safe.directory=*" log -1 --format="HEAD=%H %cI %s" 2>&1 | head -2
+              echo "DIRTY_ENTRIES=$(git -c "safe.directory=*" status --porcelain 2>/dev/null | wc -l)"
+            else
+              echo "NO_GIT_OR_NO_DOT_GIT"
+            fi
+          ' > export.log 2>&1
+          cat export.log
+          mkdir -p "out/context-$TASK"
+          docker cp xport:/tmp/files.tar "out/context-$TASK/files.tar"
+          docker cp xport:/tmp/tree.txt "out/context-$TASK/tree.txt"
+          ( cd "out/context-$TASK" && tar -xf files.tar && rm -f files.tar )
+          echo "COPIED_FILES=$(find "out/context-$TASK" -type f -not -name tree.txt | wc -l) COPIED_BYTES=$(du -sk "out/context-$TASK" | cut -f1)KB" | tee -a export.log
+          docker rm -f xport >/dev/null 2>&1
+
+      - name: upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-${{ matrix.task_id }}
+          path: |
+            out/context-${{ matrix.task_id }}
+            export.log
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  assemble:
+    # one artifact to download instead of one per task (the controller's link to GitHub is slow)
+    needs: export
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: context-*
+          path: all
+          merge-multiple: false
+      - run: |
+          ls all | sort
+          du -sh all
+          find all -type f | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-all
+          path: all
+          if-no-files-found: warn
+          include-hidden-files: false
