@@ -1,0 +1,41 @@
+name: debug-plan
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path of a manifest in this repository"
+        required: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: matrix from the manifest
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          set -e
+          curl -sS -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "https://api.github.com/repos/${{ github.repository }}/contents/$MANIFEST?ref=main" -o manifest.json
+          ls -la manifest.json
+          jq -e 'length' manifest.json
+          jq -c '{include: [.[] | {label, tag, patch_b64}]}' manifest.json > matrix.json
+          ls -la matrix.json
+          matrix=$(cat matrix.json)
+          echo "matrix_chars=${#matrix}"
+          echo "include_len=$(jq '.include | length' matrix.json)"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "output_file_bytes=$(wc -c < "$GITHUB_OUTPUT")"
+  probe:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - run: echo "${{ matrix.label }} tag=${{ matrix.tag }} b64len=${#PATCH_B64}"
+        env:
+          PATCH_B64: ${{ matrix.patch_b64 }}
