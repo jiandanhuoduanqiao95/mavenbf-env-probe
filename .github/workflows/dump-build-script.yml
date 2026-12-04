@@ -8,19 +8,36 @@ on:
 
 # Print the build scripts packed in the images (read-only): what does "run_failed.sh exits 0" mean?
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: matrix from the tag list
+        id: plan
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          set -e
+          matrix=$(printf '%s' "$TAGS" | jq -R 'split(",") | {include: map({tag: .})}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "tags=$(echo "$matrix" | jq '.include | length')"
+
   dump:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       max-parallel: 6
-      matrix:
-        tag: ${{ fromJSON(format('["{0}"]', join(split(inputs.tags, ','), '","'))) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: pull and print
+        env:
+          TAG: ${{ matrix.tag }}
         run: |
           set +e
-          docker pull bugswarm/cached-images:${{ matrix.tag }} >/dev/null 2>&1 && img=bugswarm/cached-images:${{ matrix.tag }} || { docker pull bugswarm/images:${{ matrix.tag }} >/dev/null 2>&1 && img=bugswarm/images:${{ matrix.tag }}; }
-          if [ -z "$img" ]; then echo "PULL_FAILED ${{ matrix.tag }}"; exit 1; fi
-          echo "===== ${{ matrix.tag }} : run_failed.sh ====="
-          docker run --rm --privileged "$img" /bin/bash -lc 'cat /usr/local/bin/run_failed.sh; echo "----- run_passed.sh -----"; cat /usr/local/bin/run_passed.sh' 2>&1 | head -150
+          docker pull bugswarm/cached-images:$TAG >/dev/null 2>&1 && img=bugswarm/cached-images:$TAG || { docker pull bugswarm/images:$TAG >/dev/null 2>&1 && img=bugswarm/images:$TAG; }
+          if [ -z "$img" ]; then echo "PULL_FAILED $TAG"; exit 1; fi
+          echo "===== $TAG : run_failed.sh ====="
+          docker run --rm --privileged "$img" /bin/bash -lc 'cat /usr/local/bin/run_failed.sh; echo "----- run_passed.sh -----"; cat /usr/local/bin/run_passed.sh' 2>&1 | head -170
