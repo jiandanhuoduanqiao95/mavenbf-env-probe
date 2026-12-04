@@ -40,4 +40,4 @@ jobs:
           docker pull bugswarm/cached-images:$TAG >/dev/null 2>&1 && img=bugswarm/cached-images:$TAG || { docker pull bugswarm/images:$TAG >/dev/null 2>&1 && img=bugswarm/images:$TAG; }
           if [ -z "$img" ]; then echo "PULL_FAILED $TAG"; exit 1; fi
           echo "===== $TAG : run_failed.sh ====="
-          docker run --rm --privileged "$img" /bin/bash -lc 'cat /usr/local/bin/run_failed.sh; echo "----- run_passed.sh -----"; cat /usr/local/bin/run_passed.sh' 2>&1 | head -170
+          docker run --rm --privileged "$img" /bin/bash -lc 'cat /usr/local/bin/run_failed.sh; echo "----- run_passed.sh -----"; cat /usr/local/bin/run_passed.sh' 2>&1 | head -600
