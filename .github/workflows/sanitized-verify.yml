@@ -1,8 +1,8 @@
 # Feasibility probe: is a patch judged by "the project builds offline" instead of "the Travis job passes"?
 # Same steps as patch-verify.yml up to the dependency merge; then every mvn call of the job script is
 # replaced (through an exported shell function) by sanitized_cmd, run once.
-name: patch-verify
-true:
+name: sanitized-verify
+on:
   workflow_dispatch:
     inputs:
       tag:
