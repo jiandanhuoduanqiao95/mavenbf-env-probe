@@ -1,0 +1,88 @@
+# Feasibility probe: is a patch judged by "the project builds offline" instead of "the Travis job passes"?
+# Same steps as patch-verify.yml up to the dependency merge; then every mvn call of the job script is
+# replaced (through an exported shell function) by sanitized_cmd, run once.
+name: patch-verify
+true:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: BugSwarm image tag, e.g. Flipkart-foxtrot-97843463
+        required: true
+      patch_b64:
+        description: base64 of a unified diff (git format, -p1, paths relative to the failed repository root)
+        required: true
+      label:
+        description: 'artifact name suffix: letters, digits, dots, dashes'
+        required: true
+      sanitized_cmd:
+        description: the build command that replaces every mvn call of the job script
+        required: true
+  name: sanitized-verify
+jobs:
+  pcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ inputs.tag }}
+      PATCH_B64: ${{ inputs.patch_b64 }}
+      LABEL: ${{ inputs.label }}
+      SANITIZED_CMD: ${{ inputs.sanitized_cmd }}
+    steps:
+    - name: pull (cached then fallback)
+      run: "set +e\necho \"--- cached ---\"\ndocker pull bugswarm/cached-images:$TAG\nc=$?\necho \"cached_exit=$c\"\nimg=\"\"\nif [ \"$c\" -eq 0 ]; then\n  img=\"bugswarm/cached-images:$TAG\"\n  docker image inspect \"$img\" --format 'cached_size_bytes={{.Size}}' || true\nelse\n  echo \"--- fallback ---\"\n  docker pull bugswarm/images:$TAG\n  f=$?\n  echo \"fallback_exit=$f\"\n  if [ \"$f\" -eq 0 ]; then\n    img=\"bugswarm/images:$TAG\"\n    docker image inspect \"$img\" --format 'fallback_size_bytes={{.Size}}' || true\n  fi\nfi\nif [ -z \"$img\" ]; then\n  echo \"PULL_FAILED tag=$TAG\"\n  exit 1\nfi\necho \"IMAGE=$img\" >> \"$GITHUB_ENV\"\n"
+    - name: decode patch
+      run: 'set -e
+
+        printf ''%s'' "$PATCH_B64" | base64 -d > patch.diff
+
+        wc -l -c patch.diff
+
+        echo "files=$(grep -a -c ''^diff --git '' patch.diff || true) hunks=$(grep -a -c ''^@@ '' patch.diff || true)"
+
+        echo "PATCH_SHA256=$(sha256sum patch.diff | cut -c1-16)" >> "$GITHUB_ENV"
+
+        '
+    - name: start container
+      run: 'docker run -d --privileged --name pcheck "$IMAGE" sleep 7200
+
+        docker ps --filter name=pcheck
+
+        docker cp patch.diff pcheck:/tmp/model.patch
+
+        '
+    - name: dry-run
+      run: "set +e\ndry_out=$(docker exec pcheck /bin/bash -lc '\n  set +e\n  cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null\n  if [ $? -ne 0 ]; then echo \"APPLY_CD_FAILED=1\"; exit 0; fi\n  echo \"TREE=$PWD\"\n  if command -v git >/dev/null 2>&1; then echo \"GIT_PRESENT=yes\"; else echo \"GIT_PRESENT=no\"; fi\n  mode=none\n  if command -v git >/dev/null 2>&1; then\n    echo \"--- git apply --check (strict, policy v2) ---\"\n    git -c \"safe.directory=*\" apply --check --recount -p1 /tmp/model.patch 2>&1 && mode=strict\n  fi\n  if [ \"$mode\" = none ] && command -v patch >/dev/null 2>&1; then\n    echo \"--- patch --dry-run --fuzz=3 (fallback, policy v2) ---\"\n    patch -p1 --dry-run --fuzz=3 --batch --forward < /tmp/model.patch 2>&1 && mode=fuzz\n  fi\n  echo \"APPLY_MODE=$mode\"\n  echo \"DRY_EXIT=$([ \"$mode\" != none ] && echo 0 || echo 1)\"\n' 2>&1)\necho \"$dry_out\" | tail -25\necho \"$dry_out\" > dry-run.log\nmode=$(printf '%s' \"$dry_out\" | grep -a -oE 'APPLY_MODE=[a-z]+' | tail -1 | cut -d= -f2)\ndry=$(printf '%s' \"$dry_out\" | grep -a -oE 'DRY_EXIT=-?[0-9]+' | tail -1 | cut -d= -f2)\ngitp=$(printf '%s' \"$dry_out\" | grep -a -oE 'GIT_PRESENT=[a-z]+' | head -1 | cut -d= -f2)\necho \"APPLY_MODE=${mode:-unknown}\" >> \"$GITHUB_ENV\"\necho \"GIT_PRESENT=${gitp:-unknown}\" >> \"$GITHUB_ENV\"\necho \"DRY_EXIT=${dry:-none}\" >> \"$GITHUB_ENV\"\necho \"apply_mode=$mode git_present=$gitp dry_exit=$dry\"\n"
+    - name: apply
+      if: env.DRY_EXIT == '0'
+      run: "set +e\nap_out=$(docker exec -e APPLY_MODE_IN=\"$APPLY_MODE\" pcheck /bin/bash -lc '\n  set +e\n  cd /home/*/build/failed/*/* 2>/dev/null || cd /home/*/build/*/* 2>/dev/null\n  case \"$APPLY_MODE_IN\" in\n    strict) git -c \"safe.directory=*\" apply --recount -p1 /tmp/model.patch 2>&1; echo \"APPLY_EXIT=$?\";;\n    fuzz)   patch -p1 --fuzz=3 --batch --forward < /tmp/model.patch 2>&1; echo \"APPLY_EXIT=$?\";;\n    *)      echo \"APPLY_MODE_IN=$APPLY_MODE_IN\"; echo \"APPLY_EXIT=99\";;\n  esac\n' 2>&1)\necho \"$ap_out\" | tail -15\necho \"$ap_out\" > apply.log\nap=$(printf '%s' \"$ap_out\" | grep -a -oE 'APPLY_EXIT=-?[0-9]+' | tail -1 | cut -d= -f2)\necho \"APPLY_EXIT=${ap:-none}\" >> \"$GITHUB_ENV\"\necho \"apply_exit=$ap\"\n"
+    - name: merge .m2 passed -> failed
+      if: env.APPLY_EXIT == '0'
+      run: "set +e\ndocker exec pcheck /bin/bash -lc '\n  set +e\n  SRC=$(ls -d /home/*/.m2/passed 2>/dev/null | head -1)\n  DST=$(ls -d /home/*/.m2/failed 2>/dev/null | head -1)\n  if [ -z \"$SRC\" ] || [ -z \"$DST\" ]; then\n    echo \"REPO_DIRS_NOT_FOUND passed=[$SRC] failed=[$DST] (single shared repo: nothing to merge)\"\n    for h in /home/*; do echo \"== $h/.m2\"; ls -la \"$h/.m2\" 2>&1 | head -10; done\n    exit 3\n  fi\n  echo \"SRC=$SRC\"\n  echo \"DST=$DST\"\n  du -sh \"$SRC\" \"$DST\"\n  cp -an \"$SRC/.\" \"$DST/\"\n  echo \"CP_EXIT=$?\"\n  du -sh \"$DST\"\n' > merge.log 2>&1\ncat merge.log\ncpe=$(grep -a -oE 'CP_EXIT=-?[0-9]+' merge.log | tail -1 | cut -d= -f2)\necho \"CP_EXIT=${cpe:-none}\" >> \"$GITHUB_ENV\"\n"
+    - name: after (patched + merged, sanitized build)
+      run: "set +e\ndocker exec -e SAN_CMD=\"$SANITIZED_CMD\" pcheck /bin/bash -lc '\n  mvn() {\n    if [ -f /tmp/.sanitized_done ]; then echo \"SANITIZED_MVN: later call skipped: $*\"; return 0; fi\n    touch /tmp/.sanitized_done\n    echo \"SANITIZED_MVN: replacing: $*\"\n    echo \"SANITIZED_MVN: running: $SAN_CMD\"\n    t0=$(date +%s); $SAN_CMD; e=$?; echo \"SANITIZED_EXIT=$e\"; echo \"SANITIZED_SECONDS=$(( $(date +%s) - t0 ))\"\n    return $e\n  }\n  export -f mvn\n  bash /usr/local/bin/run_failed.sh; e=$?; echo \"JOB_EXIT=$e\"\n' > sanitized.log 2>&1\necho \"wrapper_used=$(grep -a -c 'SANITIZED_MVN: running' sanitized.log)\"\ngrep -a -E '^(SANITIZED_EXIT|SANITIZED_SECONDS|JOB_EXIT)=' sanitized.log\ngrep -a -E 'BUILD (SUCCESS|FAILURE)' sanitized.log | tail -2\ngrep -a -m 6 -E '^\\[ERROR\\]' sanitized.log | cut -c1-260\nse=$(grep -a -oE 'SANITIZED_EXIT=-?[0-9]+' sanitized.log | tail -1 | sed 's/SANITIZED_EXIT=//')\necho \"SANITIZED_EXIT=${se:-none}\" >> \"$GITHUB_ENV\"\n"
+    - name: result
+      if: always()
+      run: "set +e\n{\n  echo \"label=$LABEL\"\n  echo \"tag=$TAG\"\n  echo \"sanitized_cmd=$SANITIZED_CMD\"\n  echo \"dry_exit=${DRY_EXIT:-none}\"\n  echo \"apply_exit=${APPLY_EXIT:-none}\"\n  echo \"apply_mode=${APPLY_MODE:-none}\"\n  echo \"cp_exit=${CP_EXIT:-none}\"\n  echo \"sanitized_exit=${SANITIZED_EXIT:-none}\"\n  echo \"wrapper_used=$(grep -a -c 'SANITIZED_MVN: running' sanitized.log 2>/dev/null)\"\n  echo \"build_result=$(grep -a -E 'BUILD (SUCCESS|FAILURE)' sanitized.log 2>/dev/null | tail -1 | tr -d '\\r')\"\n  echo \"seconds=$(grep -a -oE 'SANITIZED_SECONDS=[0-9]+' sanitized.log 2>/dev/null | tail -1)\"\n  echo \"--- first ERROR lines ---\"\n  grep -a -m 6 -E '^\\[ERROR\\]' sanitized.log 2>/dev/null | cut -c1-300\n} > result.txt\ncat result.txt\n"
+    - name: cleanup container
+      if: always()
+      run: 'docker rm -f pcheck >/dev/null 2>&1 || true
+
+        '
+    - name: upload artifact
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: sanitized-verify-${{ inputs.label }}
+        path: 'patch.diff
+
+          dry-run.log
+
+          apply.log
+
+          merge.log
+
+          sanitized.log
+
+          result.txt'
+        if-no-files-found: warn
+        include-hidden-files: false
