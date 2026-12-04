@@ -19,7 +19,7 @@ jobs:
           TAGS: ${{ inputs.tags }}
         run: |
           set -e
-          matrix=$(printf '%s' "$TAGS" | jq -R 'split(",") | {include: map({tag: .})}')
+          matrix=$(printf '%s' "$TAGS" | jq -Rc 'split(",") | {include: map({tag: .})}')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "tags=$(echo "$matrix" | jq '.include | length')"
 
