@@ -30,9 +30,9 @@ jobs:
           curl -sS -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/$MANIFEST?ref=main" -o manifest.json
           jq -e 'length' manifest.json
-          matrix=$(jq -c '{include: [.[] | {label, tag, patch_b64}]}')
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
-          echo "patches=$(echo "$matrix" | jq '.include | length')"
+          jq -c '{include: [.[] | {label, tag, patch_b64}]}' manifest.json > matrix.json
+          echo "patches=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
 
   verify:
     needs: plan
