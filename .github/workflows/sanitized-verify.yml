@@ -17,7 +17,6 @@ on:
       sanitized_cmd:
         description: the build command that replaces every mvn call of the job script
         required: true
-  name: sanitized-verify
 jobs:
   pcheck:
     runs-on: ubuntu-latest
