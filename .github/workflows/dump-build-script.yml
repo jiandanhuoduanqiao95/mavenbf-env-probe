@@ -1,0 +1,26 @@
+name: dump-build-script
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "comma-separated BugSwarm image tags"
+        required: true
+
+# Print the build scripts packed in the images (read-only): what does "run_failed.sh exits 0" mean?
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        tag: ${{ fromJSON(format('["{0}"]', join(split(inputs.tags, ','), '","'))) }}
+    steps:
+      - name: pull and print
+        run: |
+          set +e
+          docker pull bugswarm/cached-images:${{ matrix.tag }} >/dev/null 2>&1 && img=bugswarm/cached-images:${{ matrix.tag }} || { docker pull bugswarm/images:${{ matrix.tag }} >/dev/null 2>&1 && img=bugswarm/images:${{ matrix.tag }}; }
+          if [ -z "$img" ]; then echo "PULL_FAILED ${{ matrix.tag }}"; exit 1; fi
+          echo "===== ${{ matrix.tag }} : run_failed.sh ====="
+          docker run --rm --privileged "$img" /bin/bash -lc 'cat /usr/local/bin/run_failed.sh; echo "----- run_passed.sh -----"; cat /usr/local/bin/run_passed.sh' 2>&1 | head -150
