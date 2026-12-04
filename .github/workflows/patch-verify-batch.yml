@@ -5,12 +5,13 @@ on:
       manifest:
         description: "path in this repository of a JSON list of {label, tag, patch_b64}"
         required: true
+      mode:
+        description: "strict: the job script must exit 0. sanitized: the same script with network-bound goals dropped and test execution skipped (test code is still compiled)"
+        required: false
+        default: "strict"
 
-# Verify many patches in one run: the same steps as patch-verify.yml (apply policy v2), one matrix
-# job per patch, all artifacts merged into one at the end so the controller downloads once.
-# The one intended difference from patch-verify.yml: the artifact is named after matrix.label, not
-# inputs.label.
-# The manifest is produced locally by pipeline/verify_batch.py and committed to the repository.
+# Generated from patch-verify.yml by tools/gen_batch_workflow.py: the verify steps are the single-patch
+# steps (strict or sanitized build, policy v2); one matrix job per patch; artifacts merged into one.
 
 jobs:
   plan:
@@ -29,7 +30,7 @@ jobs:
           curl -sS -L -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
             "https://api.github.com/repos/${{ github.repository }}/contents/$MANIFEST?ref=main" -o manifest.json
           jq -e 'length' manifest.json
-          matrix=$(jq -c '{include: [.[] | {label, tag, patch_b64}]}' manifest.json)
+          matrix=$(jq -c '{include: [.[] | {label, tag, patch_b64}]}')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
           echo "patches=$(echo "$matrix" | jq '.include | length')"
 
@@ -45,6 +46,7 @@ jobs:
       TAG: ${{ matrix.tag }}
       PATCH_B64: ${{ matrix.patch_b64 }}
       LABEL: ${{ matrix.label }}
+      MODE: ${{ inputs.mode || 'strict' }}
     steps:
       - name: pull (cached then fallback)
         run: |
@@ -159,16 +161,50 @@ jobs:
         if: env.APPLY_EXIT == '0'
         run: |
           set +e
-          docker exec pcheck /bin/bash -lc 't0=$(date +%s); bash /usr/local/bin/run_failed.sh; e=$?; echo "EXIT=$e"; echo "AFTER_SECONDS=$(( $(date +%s) - t0 ))"' > after_merge.log 2>&1
-          ae=$(grep -a -oE 'EXIT=-?[0-9]+' after_merge.log | tail -1 | sed 's/EXIT=//')
-          secs=$(grep -a -oE 'AFTER_SECONDS=-?[0-9]+' after_merge.log | tail -1 | sed 's/AFTER_SECONDS=//')
-          dn=$(grep -a -c 'Downloading:' after_merge.log || true)
-          dd=$(grep -a -c 'Downloaded:' after_merge.log || true)
-          echo "AFTER_EXIT=${ae:-none}" >> "$GITHUB_ENV"
-          echo "AFTER_SECONDS=${secs:-none}" >> "$GITHUB_ENV"
-          echo "DL_COUNT=$dn" >> "$GITHUB_ENV"
-          echo "DLDED_COUNT=$dd" >> "$GITHUB_ENV"
-          echo "after_exit=${ae:-none} after_seconds=${secs:-none} Downloading=$dn Downloaded=$dd"
+          if [ "$MODE" = "sanitized" ]; then
+            docker exec pcheck /bin/bash -lc '
+              mvn() {
+                echo "SANITIZED_MVN: original: $*"
+                local args=() a
+                for a in "$@"; do
+                  case "$a" in
+                    *coveralls*|*cobertura*|deploy*|*:deploy*|site*|*:site*|*ghsite*|*site:deploy*)
+                      echo "SANITIZED_MVN: dropped goal: $a" ; continue;;
+                  esac
+                  args+=("$a")
+                done
+                case " $* " in *" -DskipTests"*|*" -Dmaven.test.skip"*) ;; *) args+=("-DskipTests=true");; esac
+                echo "SANITIZED_MVN: running: mvn ${args[*]}"
+                local t0=$(date +%s)
+                command mvn "${args[@]}"; local e=$?
+                echo "SANITIZED_MVN: exit=$e seconds=$(( $(date +%s) - t0 )) for: ${args[*]}"
+                return $e
+              }
+              export -f mvn
+              t0=$(date +%s); bash /usr/local/bin/run_failed.sh; e=$?; echo "JOB_EXIT=$e"; echo "AFTER_SECONDS=$(( $(date +%s) - t0 ))"
+            ' > after_merge.log 2>&1
+            ae=$(grep -a -oE 'JOB_EXIT=-?[0-9]+' after_merge.log | tail -1 | sed 's/JOB_EXIT=//')
+            secs=$(grep -a -oE 'AFTER_SECONDS=-?[0-9]+' after_merge.log | tail -1 | sed 's/AFTER_SECONDS=//')
+            dn=$(grep -a -c 'Downloading:' after_merge.log || true)
+            dd=$(grep -a -c 'Downloaded:' after_merge.log || true)
+            echo "AFTER_EXIT=${ae:-none}" >> "$GITHUB_ENV"
+            echo "AFTER_SECONDS=${secs:-none}" >> "$GITHUB_ENV"
+            echo "DL_COUNT=$dn" >> "$GITHUB_ENV"
+            echo "DLDED_COUNT=$dd" >> "$GITHUB_ENV"
+            echo "sanitized: mvn calls=$(grep -a -c 'SANITIZED_MVN: running' after_merge.log) dropped_goals=$(grep -a -c 'SANITIZED_MVN: dropped goal' after_merge.log) after_exit=${ae:-none} seconds=${secs:-none}"
+            grep -a 'SANITIZED_MVN: exit=' after_merge.log | cut -c1-200
+          else
+            docker exec pcheck /bin/bash -lc 't0=$(date +%s); bash /usr/local/bin/run_failed.sh; e=$?; echo "EXIT=$e"; echo "AFTER_SECONDS=$(( $(date +%s) - t0 ))"' > after_merge.log 2>&1
+            ae=$(grep -a -oE 'EXIT=-?[0-9]+' after_merge.log | tail -1 | sed 's/EXIT=//')
+            secs=$(grep -a -oE 'AFTER_SECONDS=-?[0-9]+' after_merge.log | tail -1 | sed 's/AFTER_SECONDS=//')
+            dn=$(grep -a -c 'Downloading:' after_merge.log || true)
+            dd=$(grep -a -c 'Downloaded:' after_merge.log || true)
+            echo "AFTER_EXIT=${ae:-none}" >> "$GITHUB_ENV"
+            echo "AFTER_SECONDS=${secs:-none}" >> "$GITHUB_ENV"
+            echo "DL_COUNT=$dn" >> "$GITHUB_ENV"
+            echo "DLDED_COUNT=$dd" >> "$GITHUB_ENV"
+            echo "after_exit=${ae:-none} after_seconds=${secs:-none} Downloading=$dn Downloaded=$dd"
+          fi
           tail -5 after_merge.log
       - name: result
         if: always()
@@ -176,6 +212,7 @@ jobs:
           set +e
           {
             echo "label=$LABEL"
+            echo "mode=${MODE:-strict}"
             echo "tag=$TAG"
             echo "image=${IMAGE:-none}"
             echo "patch_sha256=${PATCH_SHA256:-none}"
@@ -190,7 +227,9 @@ jobs:
             echo "after_seconds=${AFTER_SECONDS:-none}"
             echo "downloading_count=${DL_COUNT:-none}"
             echo "downloaded_count=${DLDED_COUNT:-none}"
-            echo "build_result=$(grep -a -m1 -E 'BUILD (SUCCESS|FAILURE)' after_merge.log 2>/dev/null | tr -d '\r')"
+            echo "mvn_calls_ok=$(grep -a -c 'SANITIZED_MVN: exit=0 ' after_merge.log 2>/dev/null)"
+            echo "mvn_calls_failed=$(grep -a -c -E 'SANITIZED_MVN: exit=[1-9]' after_merge.log 2>/dev/null)"
+            echo "build_result=$(grep -a -oE 'BUILD (SUCCESS|FAILURE)' after_merge.log 2>/dev/null | tail -1)"
             echo "--- first ERROR lines after the patch ---"
             grep -a -m 6 -E '^\[ERROR\]' after_merge.log 2>/dev/null | cut -c1-300
             echo "--- dry-run tail ---"
