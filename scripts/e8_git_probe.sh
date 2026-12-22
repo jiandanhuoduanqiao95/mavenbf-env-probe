@@ -23,8 +23,18 @@ fi
 
 is_commit() { git -C "$1" cat-file -e "$2^{commit}" 2>/dev/null; }
 
+find_tree() {
+  # The image may keep the repository under its owner's name at build time (traccar/traccar was
+  # tananaev/traccar): when the requested path is missing, match on the repository's own name.
+  if [ -d "$2" ]; then echo "$2"; return 0; fi
+  local alt
+  alt=$(ls -d "$1"/*/"${2##*/}" 2>/dev/null | head -1)
+  if [ -n "$alt" ]; then echo "$alt"; return 0; fi
+  echo "$2"; return 1
+}
+
 for state in failed passed; do
-  d="$root/$state/$repo"
+  d=$(find_tree "$root/$state" "$root/$state/$repo")
   if [ ! -d "$d" ]; then echo "{\"tree\":\"$state\",\"exists\":false,\"path\":\"$d\"}"; continue; fi
   if ! git -C "$d" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     echo "{\"tree\":\"$state\",\"exists\":true,\"is_git\":false,\"path\":\"$d\"}"; continue
@@ -40,12 +50,22 @@ for state in failed passed; do
   echo "{\"tree\":\"$state\",\"exists\":true,\"is_git\":true,\"path\":\"$d\",\"head\":\"$head\",\"commits\":$n,\"shallow\":\"$shallow\",\"dirty_entries\":$dirty,\"has_failed_sha\":\"$hf\",\"has_passed_sha\":\"$hp\",\"root_commit\":\"$first\"}"
 done
 
-d="$root/passed/$repo"
+d=$(find_tree "$root/passed" "$root/passed/$repo")
 if ! git -C "$d" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   echo '{"pair":"not_measured","reason":"passed tree is not a git work tree"}'; exit 0
 fi
 if ! is_commit "$d" "$fail_sha" || ! is_commit "$d" "$pass_sha"; then
-  echo '{"pair":"not_measured","reason":"failed or passed sha is not reachable from the passed tree"}'; exit 0
+  # The fix may live on another branch, so the passed tree does not descend from the failed commit.
+  # The two committer dates still come from the two trees; such a pair is flagged cross_tree.
+  fd=$(find_tree "$root/failed" "$root/failed/$repo")
+  if is_commit "$fd" "$fail_sha" && is_commit "$d" "$pass_sha"; then
+    t1="$(git -C "$fd" log -1 --format=%ci "$fail_sha")"; t2="$(git -C "$d" log -1 --format=%ci "$pass_sha")"
+    s1="$(date -d "$t1" +%s 2>/dev/null || echo null)"; s2="$(date -d "$t2" +%s 2>/dev/null || echo null)"
+    secs=null; [ "$s1" != null ] && [ "$s2" != null ] && secs=$(( s2 - s1 ))
+    echo "{\"pair\":\"$fail_sha..$pass_sha\",\"measured\":\"cross_tree\",\"same_branch\":\"unknown\",\"failed_committed\":\"$t1\",\"passed_committed\":\"$t2\",\"seconds_between\":$secs,\"commits_between\":null,\"authors_between\":null,\"files_changed\":null,\"shortstat\":\"\"}"
+    exit 0
+  fi
+  echo '{"pair":"not_measured","reason":"failed or passed sha is not reachable from either tree"}'; exit 0
 fi
 anc=no; git -C "$d" merge-base --is-ancestor "$fail_sha" "$pass_sha" 2>/dev/null && anc=yes
 between="$(git -C "$d" rev-list --count "$fail_sha..$pass_sha")"
@@ -57,4 +77,4 @@ secs=null; [ "$s1" != null ] && [ "$s2" != null ] && secs=$(( s2 - s1 ))
 authors="$(git -C "$d" log --format=%an "$fail_sha..$pass_sha" | sort -u | wc -l)"
 stat="$(git -C "$d" diff --shortstat "$fail_sha" "$pass_sha" | tr -d '\n')"
 files="$(git -C "$d" diff --name-only "$fail_sha" "$pass_sha" | wc -l)"
-echo "{\"pair\":\"$fail_sha..$pass_sha\",\"failed_is_ancestor_of_passed\":\"$anc\",\"commits_between\":$between,\"failed_committed\":\"$t1\",\"passed_committed\":\"$t2\",\"seconds_between\":$secs,\"authors_between\":$authors,\"files_changed\":$files,\"shortstat\":\"$stat\"}"
+echo "{\"pair\":\"$fail_sha..$pass_sha\",\"measured\":\"same_tree\",\"failed_is_ancestor_of_passed\":\"$anc\",\"commits_between\":$between,\"failed_committed\":\"$t1\",\"passed_committed\":\"$t2\",\"seconds_between\":$secs,\"authors_between\":$authors,\"files_changed\":$files,\"shortstat\":\"$stat\"}"
