@@ -1,0 +1,545 @@
+{
+ "made_at": "2026-12-22T14:56:58+00:00",
+ "tasks": [
+  {
+   "task_id": "QB-001",
+   "image_tag": "Azure-azure-sdk-for-java-138243244",
+   "repo": "Azure/azure-sdk-for-java",
+   "fail_sha": "0137f6eedb7dec862bfe9a786533ced5468f0b1f",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [
+    "azure-mgmt-network/src/main/java/com/microsoft/azure/management/network/implementation/NicIpConfigurationImpl.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (default-cli) on project azure-mgmt-network: You have 2 Checkstyle violations. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-002",
+   "image_tag": "Azure-azure-sdk-for-java-137945691",
+   "repo": "Azure/azure-sdk-for-java",
+   "fail_sha": "ac1fc94b8701bf15e80329e239bff2848af9a4c8",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [
+    "azure-mgmt-network/src/main/java/com/microsoft/azure/management/network/NicIpConfiguration.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (default-cli) on project azure-mgmt-network: You have 1 Checkstyle violation. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-003",
+   "image_tag": "Azure-azure-sdk-for-java-136721922",
+   "repo": "Azure/azure-sdk-for-java",
+   "fail_sha": "c18a7db7795e248cb4aad265204c3eb3dde26c8a",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [
+    "azure-mgmt-network/src/main/java/com/microsoft/azure/management/network/NicIpConfiguration.java",
+    "azure-mgmt-network/src/main/java/com/microsoft/azure/management/network/NetworkInterface.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (default-cli) on project azure-mgmt-network: You have 4 Checkstyle violations. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-004",
+   "image_tag": "HubSpot-Baragon-91888798",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "0b462d48362955733e8ff998f531744121908d10",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-005",
+   "image_tag": "HubSpot-Baragon-79521978",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "111e9312680a38a8af5bbff9497f4e8df2c3a62f",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonAgentService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-006",
+   "image_tag": "HubSpot-Baragon-86922674",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "25f732d6280b3033dc6f5d7fcf70f5de5e7abf64",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.1:check (default) on project BaragonData: failed with 1 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-007",
+   "image_tag": "HubSpot-Baragon-86911522",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "2b4d913b610c45d963f65a6b4034cb525a6a4e53",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-008",
+   "image_tag": "HubSpot-Baragon-91888816",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "4115cd51665dc91888f822269ef6fa34b6e8948c",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-009",
+   "image_tag": "HubSpot-Baragon-89269852",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "4c1d3563004338e4e4f503b628e5aa3ad7b55468",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-010",
+   "image_tag": "HubSpot-Baragon-79521982",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "4e6f5a761a60fc10c31200f7f243b4637ad236ae",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonAgentService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-011",
+   "image_tag": "HubSpot-Baragon-86911488",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "6e54bc29cd21b0d6ddb8a96cf9bbf59e7a2b565d",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-012",
+   "image_tag": "HubSpot-Baragon-83048550",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "87031a8532a06b43ecc52d1eae0aaba8686c590e",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.0:check (default) on project BaragonData: failed with 3 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-013",
+   "image_tag": "HubSpot-Baragon-89270057",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "9a36b029c32f74b32688db5dad69df4a3c492f5a",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-014",
+   "image_tag": "HubSpot-Baragon-89269891",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "ade411a34d7c965513c432dc6df2bd4f119c449e",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-015",
+   "image_tag": "HubSpot-Baragon-104701606",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "b3b424c7e054e883b4e7fc6d6a9f5c9760949b3c",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.ning.maven.plugins:maven-dependency-versions-check-plugin:2.0.2:check (default) on project BaragonAgentService: Found dependency version conflicts -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-016",
+   "image_tag": "HubSpot-Baragon-85178971",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "b8205869c078ec0fb3f56691b22117c8f412c99c",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonAgentService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-017",
+   "image_tag": "HubSpot-Baragon-79555888",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "d91bfe0d44ce7756c34466ccb595f0b2d157c8b9",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.0:check (default) on project BaragonService: failed with 1 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-018",
+   "image_tag": "HubSpot-Baragon-89270339",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "e20067fed16c5fb3fc88a1afa6f836bf9562c019",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-019",
+   "image_tag": "HubSpot-Baragon-104701567",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "ee201dec3b377c0f5c38b5d00aaffa69c9303f6b",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.ning.maven.plugins:maven-dependency-versions-check-plugin:2.0.2:check (default) on project BaragonAgentService: Found dependency version conflicts -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-020",
+   "image_tag": "HubSpot-Baragon-85178941",
+   "repo": "HubSpot/Baragon",
+   "fail_sha": "fd543ae5afcc7db3e061ff44e922418ee6990271",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-dependency-plugin:2.10:analyze-only (default) on project BaragonAgentService: Dependency problems found -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-021",
+   "image_tag": "apache-commons-lang-226894246",
+   "repo": "apache/commons-lang",
+   "fail_sha": "b7cc7a1c7ba803e37218e53825c8aa1534071796",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (default-cli) on project commons-lang3: You have 126 Checkstyle violations. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-022",
+   "image_tag": "igniterealtime-Openfire-407103042",
+   "repo": "igniterealtime/Openfire",
+   "fail_sha": "b4b8c89f4a99ceedeb7ce1400954261605fa4e5a",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.0.0-M2:enforce (enforce-no-snapshots) on project hazelcast: Some Enforcer rules have failed. Look above for specific messages explaining why the rule failed. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-023",
+   "image_tag": "jcabi-jcabi-parent-108732422",
+   "repo": "jcabi/jcabi-parent",
+   "fail_sha": "cebaebee21b51bd696efbd321aaabeb468989e37",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [
+    "src/site/site.xml"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.qulice:qulice-maven-plugin:0.16:check (jcabi-check) on project parent: Failure: The provided XML /home/travis/build/failed/jcabi/jcabi-parent/src/site/site.xml is not well formatted, it should look like this:",
+    "[ERROR] -> [Help 1] org.apache.maven.lifecycle.LifecycleExecutionException: Failed to execute goal com.qulice:qulice-maven-plugin:0.16:check (jcabi-check) on project parent: Failure at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:212) at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:153) at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:145) at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:116) at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject(LifecycleModuleBuilder.java:80) at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build(SingleThreadedBuilder.java:51) at org.apache.maven.lifecycle.internal.LifecycleStarter.execute(LifecycleStarter.java:120) at org.apache.maven.DefaultMaven.doExecute(DefaultMaven.java:355) at org.apache.maven.DefaultMaven.execute(DefaultMaven.java:155) at org.apache.maven.cli.MavenCli.execute(MavenCli.java:584) at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:216) at org.apache.maven.cli.MavenCli.main(MavenCli.java:160) at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:57) at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) at java.lang.reflect.Method.invoke(Method.java:606) at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:289) at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:229) at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:415) at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:356) Caused by: org.apache.maven.plugin.MojoFailureException: Failure at com.qulice.maven.CheckMojo.doExecute(CheckMojo.java:65) at com.qulice.maven.AbstractQuliceMojo.execute(AbstractQuliceMojo.java:176) at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo(DefaultBuildPluginManager.java:132) at org.apache.maven.lifecycle.internal.MojoExecutor.execute(MojoExecutor.java:208) ... 19 more Caused by: com.qulice.spi.ValidationException: The provided XML /home/travis/build/failed/jcabi/jcabi-parent/src/site/site.xml is not well formatted, it should look like this: <?xml version=\"1.0\" encoding=\"UTF-8\"?> <!-- * Copyright (c) 2012-2015, jcabi.com * All rights reserved. * * Redistribution and use in source and binary forms, with or without * modification, are permitted provided that the following conditions * are met: 1) Redistributions of source code must retain the above * copyright notice, this list of conditions and the following * disclaimer. 2) Redistributions in binary form must reproduce the above * copyright notice, this list of conditions and the following * disclaimer in the documentation and/or other materials provided * with the distribution. 3) Neither the name of the jcabi.com nor * the names of its contributors may be used to endorse or promote * products derived from this software without specific prior written * permission. * * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS * \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT * NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND * FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL * THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, * INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED * OF THE POSSIBILITY OF SUCH DAMAGE. --> <project xmlns=\"http://maven.apache.org/DECORATION/1.3.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/DECORATION/1.3.0 http://maven.apache.org/xsd/decoration-1.3.0.xsd\" name=\"jcabi-parent\"> <skin> <groupId>com.jcabi</groupId> <artifactId>jcabi-maven-skin</artifactId> <version>1.5.1</version> </skin> <bannerLeft> <name>jcabi</name> <src>http://img.jcabi.com/logo-square.svg</src> <href>http://www.jcabi.com/</href> <width>64</width> <height>64</height> </bannerLeft> <googleAnalyticsAccountId>UA-1963507-23</googleAnalyticsAccountId> <body> <head> <link href=\"http://img.jcabi.com/favicon.ico\" rel=\"shortcut icon\"/> <link href=\"https://plus.google.com/u/0/114792568016408327418?rel=author\" rel=\"author\"/> </head> <menu name=\"Overview\"> <item name=\"Introduction\" href=\"index.html\"/> <item name=\"Dependencies\" href=\"dependencyManagement.html\"/> <item name=\"Plugins\" href=\"pluginManagement.html\"/> </menu> <menu name=\"Profiles\"> <item name=\"aspectj\" href=\"profile-aspectj.html\"/> <item name=\"clojure\" href=\"profile-clojure.html\"/> <item name=\"groovy\" href=\"profile-groovy.html\"/> <item name=\"mock\" href=\"profile-mock.html\"/> <item name=\"qulice\" href=\"profile-qulice.html\"/> <item name=\"site\" href=\"profile-site.html\"/> <item name=\"sonatype\" href=\"profile-sonatype.html\"/> </menu> <menu name=\"Implicit Profiles\"> <item name=\"jcabi-antlr3\" href=\"profile-antlr3.html\"/> <item name=\"jcabi-junit\" href=\"profile-junit.html\"/> <item name=\"jcabi-slf4j\" href=\"profile-slf4j.html\"/> </menu> </body> </project> patch: --- before +++ after @@ -1,5 +1,6 @@ +<?xml version=\"1.0\" encoding=\"UTF-8\"?> <!-- * Copyright (c) 2012-2015, jcabi.com * All rights reserved. * * Redistribution and use in source and binary forms, with or without @@ -24,11 +25,12 @@ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED * OF THE POSSIBILITY OF SUCH DAMAGE. - --><project xmlns=\"http://maven.apache.org/DECORATION/1.3.0\" + --> +<project xmlns=\"http://maven.apache.org/DECORATION/1.3.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/DECORATION/1.3.0 http://maven.apache.org/xsd/decoration-1.3.0.xsd\" name=\"jcabi-parent\"> <skin> <groupId>com.jcabi</groupId> at com.qulice.xml.XmlValidator.formatting(XmlValidator.java:159) at com.qulice.xml.XmlValidator.validate(XmlValidator.java:122) at com.qulice.maven.CheckMojo.run(CheckMojo.java:84) at com.qulice.maven.CheckMojo.doExecute(CheckMojo.java:59) ... 22 more"
+   ]
+  },
+  {
+   "task_id": "QB-024",
+   "image_tag": "joel-costigliola-assertj-core-209468547",
+   "repo": "joel-costigliola/assertj-core",
+   "fail_sha": "1021f997388c8848564e314ee084e0cfa51a7065",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.jacoco:jacoco-maven-plugin:0.7.9:check (default-check) on project assertj-core: Coverage checks have not been met. See log for details. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-025",
+   "image_tag": "raphw-byte-buddy-124133318",
+   "repo": "raphw/byte-buddy",
+   "fail_sha": "602e0549b5a4a990541774e374263a388a449470",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.3:check (default) on project byte-buddy-dep: failed with 1 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-026",
+   "image_tag": "raphw-byte-buddy-93361745",
+   "repo": "raphw/byte-buddy",
+   "fail_sha": "664f65ccf2fc5b9d9c977f254cff39aade0a7734",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (default) on project byte-buddy-dep: Failed during checkstyle execution: There are 2 errors reported by Checkstyle 6.11.2 with checkstyle.xml ruleset. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-027",
+   "image_tag": "raphw-byte-buddy-146248651",
+   "repo": "raphw/byte-buddy",
+   "fail_sha": "8c8b9f099812c4f7c3c8782b4479c0f1ef26ba90",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.3:check (default) on project byte-buddy-dep: failed with 1 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-028",
+   "image_tag": "raphw-byte-buddy-86826620",
+   "repo": "raphw/byte-buddy",
+   "fail_sha": "95188b299e36e07307945a191387ddfbc71f8559",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.15:check (default) on project byte-buddy-dep: Failed during checkstyle execution: There is 1 error reported by Checkstyle 6.1.1 with checkstyle.xml ruleset. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-029",
+   "image_tag": "raphw-byte-buddy-186958650",
+   "repo": "raphw/byte-buddy",
+   "fail_sha": "d1171b20dd3b15e60b0d2cc5a0b2557c89d528d2",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:findbugs-maven-plugin:3.0.3:check (default) on project byte-buddy-dep: failed with 1 bugs and 0 errors -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-030",
+   "image_tag": "rinde-RinSim-76296598",
+   "repo": "rinde/RinSim",
+   "fail_sha": "1b754896281e14a171f7d84fc43dba16afd58687",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.15:check (verify-style) on project rinsim-ui: You have 1 Checkstyle violation. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-031",
+   "image_tag": "rinde-RinSim-46165516",
+   "repo": "rinde/RinSim",
+   "fail_sha": "29f2b5d0aa9b5d9da46dc9c0760ddfe413a659da",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.mycila:license-maven-plugin:2.3:check (check-license) on project rinsim-experiment-base: Some files do not have the expected license header -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-032",
+   "image_tag": "rinde-RinSim-45970006",
+   "repo": "rinde/RinSim",
+   "fail_sha": "3267ebb205004da4e1fed0745ae2198a15a3d3f1",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.mycila:license-maven-plugin:2.3:check (check-license) on project rinsim-experiment-base: Some files do not have the expected license header -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-033",
+   "image_tag": "rinde-RinSim-50180605",
+   "repo": "rinde/RinSim",
+   "fail_sha": "41c5fd5007aa86a994687ed03daaa49c34870b73",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.googlecode.japi-checker:japi-checker-maven-plugin:0.1.4:check (check-bc) on project rinsim-geom: You have 3 backward compatibility issues. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-034",
+   "image_tag": "rinde-RinSim-52440885",
+   "repo": "rinde/RinSim",
+   "fail_sha": "820674fce9590229e78b4a78f4b4425ee574a9d8",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.googlecode.japi-checker:japi-checker-maven-plugin:0.1.4:check (check-bc) on project rinsim-ui: You have 1 backward compatibility issues. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-035",
+   "image_tag": "rinde-RinSim-73175857",
+   "repo": "rinde/RinSim",
+   "fail_sha": "c21bef76aa91a8412660e761b544731231ee2cd7",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.15:check (verify-style) on project rinsim-core: You have 1 Checkstyle violation. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-036",
+   "image_tag": "rinde-RinSim-45948364",
+   "repo": "rinde/RinSim",
+   "fail_sha": "e799a8709d2594b8b24ec2a4f6cfcffad2c98cf2",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal com.googlecode.japi-checker:japi-checker-maven-plugin:0.1.4:check (check-bc) on project rinsim-geom: You have 2 backward compatibility issues. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-037",
+   "image_tag": "square-okio-65096594",
+   "repo": "square/okio",
+   "fail_sha": "46e42cf6e5da21e9085f8b893b4e0ccb3660c1fa",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [
+    "okio/src/main/java/okio/ByteString.java"
+   ],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:animal-sniffer-maven-plugin:1.10:check (default) on project okio: Signature errors found. Verify them and put @IgnoreJRERequirement on them. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-038",
+   "image_tag": "square-retrofit-105591966",
+   "repo": "square/retrofit",
+   "fail_sha": "136360e29dceb44fb3699ddb662ac206795cc8b1",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.15:checkstyle (default) on project samples: An error has occurred in Checkstyle report generation. Failed during checkstyle execution: There are 2 errors reported by Checkstyle 6.1.1 with checkstyle.xml ruleset. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-039",
+   "image_tag": "square-retrofit-81718047",
+   "repo": "square/retrofit",
+   "fail_sha": "765dc9e087abf92c58a9144ecee4c0065a95d31b",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.15:checkstyle (default) on project adapter-rxjava: An error has occurred in Checkstyle report generation. Failed during checkstyle execution: There is 1 error reported by Checkstyle 6.1.1 with checkstyle.xml ruleset. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-040",
+   "image_tag": "square-wire-68917321",
+   "repo": "square/wire",
+   "fail_sha": "0d91832fedc77491827fd2f31059f6c614147d91",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.10:checkstyle (default) on project wire-compiler: An error has occurred in Checkstyle report generation. Failed during checkstyle execution: There are 1 checkstyle errors. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-041",
+   "image_tag": "square-wire-68744453",
+   "repo": "square/wire",
+   "fail_sha": "c31cce3ed3304674d5bb53c86072b5947e4ca635",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.10:checkstyle (default) on project wire-compiler: An error has occurred in Checkstyle report generation. Failed during checkstyle execution: There are 5 checkstyle errors. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-042",
+   "image_tag": "tananaev-traccar-187574671",
+   "repo": "traccar/traccar",
+   "fail_sha": "5fbff0086bbfec254865cdf8833f7a4ad649c104",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (checkstyle) on project traccar: You have 1 Checkstyle violation. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-043",
+   "image_tag": "tananaev-traccar-163222724",
+   "repo": "traccar/traccar",
+   "fail_sha": "64a9af3090914eede02a2cc6d33960b9324c5d49",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:2.17:check (checkstyle) on project traccar: You have 1 Checkstyle violation. -> [Help 1]"
+   ]
+  },
+  {
+   "task_id": "QB-044",
+   "image_tag": "zxing-zxing-128622624",
+   "repo": "zxing/zxing",
+   "fail_sha": "30bb62bf4f8f9e837e611a1cb577af1a31b92b58",
+   "class": "PLUGIN_QUALITY",
+   "error_files": [],
+   "line_refs": {},
+   "goals": [
+    "[ERROR] Failed to execute goal org.codehaus.mojo:clirr-maven-plugin:2.7:check (check-api) on project core: There was 1 error. -> [Help 1]"
+   ]
+  }
+ ]
+}
