@@ -1,0 +1,95 @@
+name: image-facts
+
+# Read-only facts about each image, for judging which shortcuts are relevant and what the three
+# criteria mean per task: the complete CI scripts (run_failed.sh / run_passed.sh), the Maven and
+# Java versions, the source trees and the local dependency repositories. One job per image.
+on:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "path in this repository of a JSON list of {tag, task_id}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      TAGS: ${{ inputs.tags }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the tag list
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$TAGS"
+          jq -c '{include: [.[] | {tag, task_id}]}' "$TAGS" > matrix.json
+          echo "tags=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  facts:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      TAG: ${{ matrix.tag }}
+      TASK_ID: ${{ matrix.task_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull (cached then fallback)
+        run: |
+          set +e
+          img=""
+          docker pull bugswarm/cached-images:$TAG >/dev/null 2>&1 && img=bugswarm/cached-images:$TAG
+          if [ -z "$img" ]; then
+            docker pull bugswarm/images:$TAG >/dev/null 2>&1 && img=bugswarm/images:$TAG
+          fi
+          if [ -z "$img" ]; then echo "PULL_FAILED tag=$TAG"; exit 1; fi
+          echo "IMAGE=$img" >> "$GITHUB_ENV"
+      - name: facts
+        run: |
+          set +e
+          mkdir -p "facts-$TASK_ID"
+          docker run --rm --privileged "$IMAGE" /bin/bash -lc '
+            echo "== versions"; (mvn -v 2>&1 | head -6); (java -version 2>&1 | head -3)
+            echo "== homes"; ls /home
+            echo "== trees"; ls -d /home/*/build/*/* 2>/dev/null
+            echo "== .mvn dirs in the trees"; ls -d /home/*/build/*/*/*/.mvn 2>/dev/null
+            echo "== local repositories"; for h in /home/*; do echo "-- $h/.m2"; ls -la "$h/.m2" 2>&1 | head -12; done
+            echo "== run_failed.sh"; cat /usr/local/bin/run_failed.sh
+            echo "== run_passed.sh"; cat /usr/local/bin/run_passed.sh
+          ' > "facts-$TASK_ID/facts.txt" 2>&1
+          echo "FACTS_EXIT=$?" >> "facts-$TASK_ID/facts.txt"
+          grep -c . "facts-$TASK_ID/facts.txt"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facts-${{ matrix.task_id }}
+          path: facts-${{ matrix.task_id }}
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  assemble:
+    needs: facts
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: facts-*
+          path: all
+          merge-multiple: true
+      - run: |
+          ls all | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-facts-all
+          path: all
+          if-no-files-found: warn
+          include-hidden-files: false
