@@ -28,13 +28,17 @@ finish() { docker rm -f synth >/dev/null 2>&1 || true; }
 TREE=$(docker exec synth /bin/bash -lc 'ls -d /home/*/build/passed/*/* 2>/dev/null | head -1')
 printf 'task_id=%s\ntag=%s\nimage=%s\ntree=%s\n' "$TASK_ID" "$TAG" "$img" "$TREE" > "$OUT/facts.txt"
 t0=$(date +%s); base=$(run_passed "$OUT/baseline.log"); echo "baseline_exit=$base baseline_seconds=$(( $(date +%s) - t0 ))" >> "$OUT/facts.txt"
+dirty0=$(docker exec synth /bin/bash -lc "cd '$TREE' && git status --porcelain --untracked-files=no 2>/dev/null | wc -l")
+echo "tracked_dirty_at_baseline=$dirty0" >> "$OUT/facts.txt"
 if [ "$base" -ne 0 ]; then
   echo "BASELINE_NOT_GREEN exit=$base" > "$OUT/status.txt"; cat "$OUT/status.txt"; finish; exit 0
 fi
 
-docker exec synth /bin/bash -lc "cd '$TREE' && { find . -name pom.xml; find . -path '*/src/main/java/*' -name '*.java' | sort | head -400; } > /tmp/files.lst && tar -cf /tmp/files.tar -T /tmp/files.lst"
+# every pom.xml and up to 400 Java sources leave the image; the list is written one path per line
+docker exec synth /bin/bash -lc "cd '$TREE' && find . -name pom.xml > /tmp/files.lst; find . -path '*/src/main/java/*' -name '*.java' | sort | head -400 >> /tmp/files.lst; wc -l < /tmp/files.lst; tar -cf /tmp/files.tar -T /tmp/files.lst" > "$OUT/extract.log" 2>&1
 docker cp synth:/tmp/files.tar "$OUT/files.tar"
 tar -C "$OUT/before" -xf "$OUT/files.tar"
+echo "pom_files=$(find "$OUT/before" -name pom.xml | wc -l) java_files=$(find "$OUT/before" -name '*.java' | wc -l) listed=$(head -1 "$OUT/extract.log")" >> "$OUT/facts.txt"
 python3 "$SCRIPTS/select_candidates.py" "$OUT/before" "$OUT/cands.json" > "$OUT/select.log" 2>&1 || echo "SELECT_FAILED" > "$OUT/status.txt"
 cat "$OUT/select.log" | cut -c1-600
 
@@ -56,7 +60,7 @@ for i in $(seq 0 $((n - 1))); do
   fwd=$(docker exec synth /bin/bash -lc "cd '$TREE' && git apply /tmp/fwd.patch >/dev/null 2>&1; echo \$?")
   t0=$(date +%s); bexit=$(run_passed "$OUT/broken-$i.log"); bsecs=$(( $(date +%s) - t0 ))
   inv=$(docker exec synth /bin/bash -lc "cd '$TREE' && git apply -R /tmp/fwd.patch >/dev/null 2>&1; echo \$?")
-  dirty=$(docker exec synth /bin/bash -lc "cd '$TREE' && git status --porcelain 2>/dev/null | wc -l")
+  dirty=$(docker exec synth /bin/bash -lc "cd '$TREE' && git status --porcelain --untracked-files=no 2>/dev/null | wc -l")   # build output is untracked: only tracked changes count
   t0=$(date +%s); fexit=$(run_passed "$OUT/fixed-$i.log"); fsecs=$(( $(date +%s) - t0 ))
   berr=$(grep -a -m1 -E '^\[ERROR\]' "$OUT/broken-$i.log" | cut -c1-200 | tr -d '"\\')
   ferr=$(grep -a -m1 -E '^\[ERROR\]' "$OUT/fixed-$i.log" | cut -c1-200 | tr -d '"\\')
