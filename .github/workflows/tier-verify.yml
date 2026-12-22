@@ -1,0 +1,77 @@
+name: tier-verify
+
+# Three criteria (L1 / L2 / L3) for every patch of a manifest, one job per patch, no model call.
+# scripts/tier_verify.sh holds the logic; the manifest has the patch-verify-batch.yml shape:
+# a JSON list of {label, tag, patch_b64}.
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path in this repository of a JSON list of {label, tag, patch_b64}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the manifest
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$MANIFEST"
+          jq -c '{include: [.[] | {label, tag, patch_b64}]}' "$MANIFEST" > matrix.json
+          echo "patches=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LABEL: ${{ matrix.label }}
+      TAG: ${{ matrix.tag }}
+      PATCH_B64: ${{ matrix.patch_b64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify
+        run: |
+          set +e
+          printf '%s' "$PATCH_B64" | base64 -d > "patch-$LABEL.diff"
+          bash scripts/tier_verify.sh "$TAG" "$LABEL" "patch-$LABEL.diff" "tier-$LABEL"
+          echo "TIER_EXIT=$?"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tier-${{ matrix.label }}
+          path: tier-${{ matrix.label }}
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  assemble:
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tier-*
+          path: all
+          merge-multiple: false
+      - run: |
+          ls all | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tier-all
+          path: all
+          if-no-files-found: warn
+          include-hidden-files: false
