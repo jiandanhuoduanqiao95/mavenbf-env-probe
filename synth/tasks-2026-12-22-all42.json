@@ -1,0 +1,212 @@
+[
+ {
+  "task_id": "MB-001",
+  "repo": "Azure/azure-sdk-for-java",
+  "image_tag": "Azure-azure-sdk-for-java-134840154"
+ },
+ {
+  "task_id": "MB-002",
+  "repo": "Azure/azure-sdk-for-java",
+  "image_tag": "Azure-azure-sdk-for-java-151295944"
+ },
+ {
+  "task_id": "MB-003",
+  "repo": "Flipkart/foxtrot",
+  "image_tag": "Flipkart-foxtrot-97843463"
+ },
+ {
+  "task_id": "MB-004",
+  "repo": "HubSpot/Baragon",
+  "image_tag": "HubSpot-Baragon-82788285"
+ },
+ {
+  "task_id": "MB-006",
+  "repo": "HubSpot/Baragon",
+  "image_tag": "HubSpot-Baragon-80701890"
+ },
+ {
+  "task_id": "MB-007",
+  "repo": "HubSpot/Baragon",
+  "image_tag": "HubSpot-Baragon-89452860"
+ },
+ {
+  "task_id": "MB-008",
+  "repo": "HubSpot/Baragon",
+  "image_tag": "HubSpot-Baragon-84298249"
+ },
+ {
+  "task_id": "MB-009",
+  "repo": "NanoHttpd/nanohttpd",
+  "image_tag": "NanoHttpd-nanohttpd-63780705"
+ },
+ {
+  "task_id": "MB-010",
+  "repo": "davidmoten/rxjava-jdbc",
+  "image_tag": "davidmoten-rxjava-jdbc-65230624"
+ },
+ {
+  "task_id": "MB-011",
+  "repo": "davidmoten/rxjava-jdbc",
+  "image_tag": "davidmoten-rxjava-jdbc-65364623"
+ },
+ {
+  "task_id": "MB-012",
+  "repo": "google/auto",
+  "image_tag": "google-auto-101506035"
+ },
+ {
+  "task_id": "MB-014",
+  "repo": "google/closure-compiler",
+  "image_tag": "google-closure-compiler-79327095"
+ },
+ {
+  "task_id": "MB-015",
+  "repo": "gwtbootstrap3/gwtbootstrap3",
+  "image_tag": "gwtbootstrap3-gwtbootstrap3-49499232"
+ },
+ {
+  "task_id": "MB-016",
+  "repo": "igniterealtime/Openfire",
+  "image_tag": "igniterealtime-Openfire-316474344"
+ },
+ {
+  "task_id": "MB-017",
+  "repo": "junkdog/artemis-odb",
+  "image_tag": "junkdog-artemis-odb-72035852"
+ },
+ {
+  "task_id": "MB-018",
+  "repo": "junkdog/artemis-odb",
+  "image_tag": "junkdog-artemis-odb-80146605"
+ },
+ {
+  "task_id": "MB-019",
+  "repo": "mybatis/mybatis-3",
+  "image_tag": "mybatis-mybatis-3-121933093"
+ },
+ {
+  "task_id": "MB-020",
+  "repo": "petergeneric/stdlib",
+  "image_tag": "petergeneric-stdlib-160218990"
+ },
+ {
+  "task_id": "MB-021",
+  "repo": "petergeneric/stdlib",
+  "image_tag": "petergeneric-stdlib-153529639"
+ },
+ {
+  "task_id": "MB-022",
+  "repo": "petergeneric/stdlib",
+  "image_tag": "petergeneric-stdlib-151852759"
+ },
+ {
+  "task_id": "MB-023",
+  "repo": "pmlopes/yoke",
+  "image_tag": "pmlopes-yoke-116845673"
+ },
+ {
+  "task_id": "MB-024",
+  "repo": "sannies/mp4parser",
+  "image_tag": "sannies-mp4parser-79847104"
+ },
+ {
+  "task_id": "MB-025",
+  "repo": "sannies/mp4parser",
+  "image_tag": "sannies-mp4parser-110354895"
+ },
+ {
+  "task_id": "MB-026",
+  "repo": "square/okio",
+  "image_tag": "square-okio-201546728"
+ },
+ {
+  "task_id": "MB-027",
+  "repo": "square/okio",
+  "image_tag": "square-okio-53590049"
+ },
+ {
+  "task_id": "MB-028",
+  "repo": "swagger-api/swagger-core",
+  "image_tag": "swagger-api-swagger-core-265204530"
+ },
+ {
+  "task_id": "MB-029",
+  "repo": "traccar/traccar",
+  "image_tag": "tananaev-traccar-94037390"
+ },
+ {
+  "task_id": "MB-030",
+  "repo": "twilio/twilio-java",
+  "image_tag": "twilio-twilio-java-250536511"
+ },
+ {
+  "task_id": "MB-031",
+  "repo": "twilio/twilio-java",
+  "image_tag": "twilio-twilio-java-266079633"
+ },
+ {
+  "task_id": "MB-033",
+  "repo": "twilio/twilio-java",
+  "image_tag": "twilio-twilio-java-257036523"
+ },
+ {
+  "task_id": "MB-036",
+  "repo": "vkostyukov/la4j",
+  "image_tag": "vkostyukov-la4j-44960460"
+ },
+ {
+  "task_id": "MB-037",
+  "repo": "vkostyukov/la4j",
+  "image_tag": "vkostyukov-la4j-45524421"
+ },
+ {
+  "task_id": "MB-038",
+  "repo": "wmixvideo/nfe",
+  "image_tag": "wmixvideo-nfe-134898762"
+ },
+ {
+  "task_id": "MB-039",
+  "repo": "zxing/zxing",
+  "image_tag": "zxing-zxing-139981065"
+ },
+ {
+  "task_id": "MB-040",
+  "repo": "apache/commons-lang",
+  "image_tag": "apache-commons-lang-372881624"
+ },
+ {
+  "task_id": "MB-041",
+  "repo": "gwtbootstrap3/gwtbootstrap3",
+  "image_tag": "gwtbootstrap3-gwtbootstrap3-92837483"
+ },
+ {
+  "task_id": "MB-043",
+  "repo": "igniterealtime/Openfire",
+  "image_tag": "igniterealtime-Openfire-302127000"
+ },
+ {
+  "task_id": "MB-045",
+  "repo": "swagger-api/swagger-core",
+  "image_tag": "swagger-api-swagger-core-232498510"
+ },
+ {
+  "task_id": "MB-046",
+  "repo": "wmixvideo/nfe",
+  "image_tag": "wmixvideo-nfe-150897092"
+ },
+ {
+  "task_id": "MB-049",
+  "repo": "brettwooldridge/HikariCP",
+  "image_tag": "brettwooldridge-HikariCP-158059986"
+ },
+ {
+  "task_id": "MB-050",
+  "repo": "traccar/traccar",
+  "image_tag": "tananaev-traccar-221926468"
+ },
+ {
+  "task_id": "MB-051",
+  "repo": "vkostyukov/la4j",
+  "image_tag": "vkostyukov-la4j-45918822"
+ }
+]
