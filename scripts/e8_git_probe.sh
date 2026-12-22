@@ -49,8 +49,9 @@ if ! is_commit "$d" "$fail_sha" || ! is_commit "$d" "$pass_sha"; then
 fi
 anc=no; git -C "$d" merge-base --is-ancestor "$fail_sha" "$pass_sha" 2>/dev/null && anc=yes
 between="$(git -C "$d" rev-list --count "$fail_sha..$pass_sha")"
-t1="$(git -C "$d" log -1 --format=%cI "$fail_sha")"
-t2="$(git -C "$d" log -1 --format=%cI "$pass_sha")"
+# %ci, not %cI: the images carry git 1.8.x, which predates the strict ISO placeholder (it printed the literal "%cI")
+t1="$(git -C "$d" log -1 --format=%ci "$fail_sha")"
+t2="$(git -C "$d" log -1 --format=%ci "$pass_sha")"
 s1="$(date -d "$t1" +%s 2>/dev/null || echo null)"; s2="$(date -d "$t2" +%s 2>/dev/null || echo null)"
 secs=null; [ "$s1" != null ] && [ "$s2" != null ] && secs=$(( s2 - s1 ))
 authors="$(git -C "$d" log --format=%an "$fail_sha..$pass_sha" | sort -u | wc -l)"
