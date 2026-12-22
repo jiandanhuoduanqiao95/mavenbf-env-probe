@@ -1,0 +1,359 @@
+[
+ {
+  "task_id": "MB-001",
+  "repo": "Azure/azure-sdk-for-java",
+  "fail_sha": "185110d8b6070c44eb972245793eefbb9960895d",
+  "fix_sha": "5aa9e2a57609067d1e1480dd537abfa42500c10f",
+  "image_tag": "Azure-azure-sdk-for-java-134840154"
+ },
+ {
+  "task_id": "MB-002",
+  "repo": "Azure/azure-sdk-for-java",
+  "fail_sha": "452ab01a91d8c3f5222e1a72f851329bae3fcb96",
+  "fix_sha": "f3623e465cebccb803f40e0b769058e465ecd91c",
+  "image_tag": "Azure-azure-sdk-for-java-151295944"
+ },
+ {
+  "task_id": "MB-003",
+  "repo": "Flipkart/foxtrot",
+  "fail_sha": "ea3148943146ab1197d6d0e9a95f1b75a2e4cfd8",
+  "fix_sha": "65af51634f0b5353b5c6c8b27ff20f368d45615d",
+  "image_tag": "Flipkart-foxtrot-97843463"
+ },
+ {
+  "task_id": "MB-004",
+  "repo": "HubSpot/Baragon",
+  "fail_sha": "1f853c269072910a4e93ce70b198fc59d74f9b3e",
+  "fix_sha": "2a87dba8494dbcda1277f67f6fa4ce9e63b10ca0",
+  "image_tag": "HubSpot-Baragon-82788285"
+ },
+ {
+  "task_id": "MB-005",
+  "repo": "HubSpot/Baragon",
+  "fail_sha": "3398de67341e12d6cc9f5f409ba06f9998ed4c36",
+  "fix_sha": "5c9a54798ce4258955800316651f9ada5b35f9cb",
+  "image_tag": "HubSpot-Baragon-82788249"
+ },
+ {
+  "task_id": "MB-006",
+  "repo": "HubSpot/Baragon",
+  "fail_sha": "b26b28c09e2f3948ea85c003127126efd98ff37b",
+  "fix_sha": "c34effe5ba3b2d664041edfa24dafd756e7f199a",
+  "image_tag": "HubSpot-Baragon-80701890"
+ },
+ {
+  "task_id": "MB-007",
+  "repo": "HubSpot/Baragon",
+  "fail_sha": "b8d0b0a745a58b1a41bc50c7fc26eddf2103910e",
+  "fix_sha": "54fbebead7291cc27b3f50c2d8f70b1ef20e1de1",
+  "image_tag": "HubSpot-Baragon-89452860"
+ },
+ {
+  "task_id": "MB-008",
+  "repo": "HubSpot/Baragon",
+  "fail_sha": "e0b38b8b3efa14054c2e49e6ff9535aa88f2d7c5",
+  "fix_sha": "03ebe5abd68ae9a22ce319ae53de2b2cde77b896",
+  "image_tag": "HubSpot-Baragon-84298249"
+ },
+ {
+  "task_id": "MB-009",
+  "repo": "NanoHttpd/nanohttpd",
+  "fail_sha": "9628584ddde247fda914fd50f2d60362e53cea9f",
+  "fix_sha": "a3481989f3cc7d7cd69685349fd6f3d2b370bbee",
+  "image_tag": "NanoHttpd-nanohttpd-63780705"
+ },
+ {
+  "task_id": "MB-040",
+  "repo": "apache/commons-lang",
+  "fail_sha": "93d77865b2e84ab16177f93da182e9c5fc669732",
+  "fix_sha": "420ae8bbb91eaca07ff452598f53614e761bc8d6",
+  "image_tag": "apache-commons-lang-372881624"
+ },
+ {
+  "task_id": "MB-049",
+  "repo": "brettwooldridge/HikariCP",
+  "fail_sha": "ac04728807e5e2567016cba75dbccfed6db744f5",
+  "fix_sha": "df0ef6644083745ab83f81ab7922b632e60aa469",
+  "image_tag": "brettwooldridge-HikariCP-158059986"
+ },
+ {
+  "task_id": "MB-010",
+  "repo": "davidmoten/rxjava-jdbc",
+  "fail_sha": "12fa13a1276031b32c4f56ee211f35ed464add7d",
+  "fix_sha": "880d91d9e3931224d204090db3d267b28b02edbd",
+  "image_tag": "davidmoten-rxjava-jdbc-65230624"
+ },
+ {
+  "task_id": "MB-011",
+  "repo": "davidmoten/rxjava-jdbc",
+  "fail_sha": "cad18505032acddc70d7fd9f23a6e1224f3a0879",
+  "fix_sha": "de1b3a1fabbdb2dcc0936d55dcefa1779a576a53",
+  "image_tag": "davidmoten-rxjava-jdbc-65364623"
+ },
+ {
+  "task_id": "MB-012",
+  "repo": "google/auto",
+  "fail_sha": "28722c52329753324ac4615d7aeae85d66c88461",
+  "fix_sha": "2a47906999635d878272dea1258bb7b9064b6e90",
+  "image_tag": "google-auto-101506035"
+ },
+ {
+  "task_id": "MB-013",
+  "repo": "google/auto",
+  "fail_sha": "a85a01b5acdd25eb290af9c12d4b15c34f00223d",
+  "fix_sha": "aa772815912341ec0419b8a4bf98c1cd1257bb11",
+  "image_tag": "google-auto-101506038"
+ },
+ {
+  "task_id": "MB-014",
+  "repo": "google/closure-compiler",
+  "fail_sha": "5460eff3e6aa0a130b37bf0d12c46c16ba7153b9",
+  "fix_sha": "0ae40ca08c5567c06093adc5cdbf42916cfd14a8",
+  "image_tag": "google-closure-compiler-79327095"
+ },
+ {
+  "task_id": "MB-041",
+  "repo": "gwtbootstrap3/gwtbootstrap3",
+  "fail_sha": "4f5e4e495297d264a77baecb62ff188c8a34a11a",
+  "fix_sha": "1cb8edee55a872e3ddc8f81a4a6d6fd26006f870",
+  "image_tag": "gwtbootstrap3-gwtbootstrap3-92837483"
+ },
+ {
+  "task_id": "MB-015",
+  "repo": "gwtbootstrap3/gwtbootstrap3",
+  "fail_sha": "57440f8a117534690c4edc1250e045fb51c60da9",
+  "fix_sha": "37d30c54ccd7a06a1a2fc297dfa6122090b110c6",
+  "image_tag": "gwtbootstrap3-gwtbootstrap3-49499232"
+ },
+ {
+  "task_id": "MB-042",
+  "repo": "gwtbootstrap3/gwtbootstrap3",
+  "fail_sha": "eb7b4f991d67017538569e02b25f962af42aecac",
+  "fix_sha": "41d93b14bf4c8ba2ae75d561ad3a640319e5a4ce",
+  "image_tag": "gwtbootstrap3-gwtbootstrap3-92837490"
+ },
+ {
+  "task_id": "MB-043",
+  "repo": "igniterealtime/Openfire",
+  "fail_sha": "18f387d48fa2b2d7335fa7d1826a682a68a2d97a",
+  "fix_sha": "81745c885421ed6ab92eed0af87855a85c3ada37",
+  "image_tag": "igniterealtime-Openfire-302127000"
+ },
+ {
+  "task_id": "MB-016",
+  "repo": "igniterealtime/Openfire",
+  "fail_sha": "b91f42415d9a9b7dd40e6e4ff73745957692cfbe",
+  "fix_sha": "d4561cb90602764792d014c51764db597b8f6b6f",
+  "image_tag": "igniterealtime-Openfire-316474344"
+ },
+ {
+  "task_id": "MB-044",
+  "repo": "igniterealtime/Openfire",
+  "fail_sha": "e45f59cfe63245ff8e969824dea4f615142df1fd",
+  "fix_sha": "8af1bc4b8991d1da0bc416669ff31999f18b5b5c",
+  "image_tag": "igniterealtime-Openfire-365059037"
+ },
+ {
+  "task_id": "MB-017",
+  "repo": "junkdog/artemis-odb",
+  "fail_sha": "cf4e951360aea4ecf3102e70b0404ffe4cd62f16",
+  "fix_sha": "638aa384604924a8507d1f3fc5f36792683bbf44",
+  "image_tag": "junkdog-artemis-odb-72035852"
+ },
+ {
+  "task_id": "MB-018",
+  "repo": "junkdog/artemis-odb",
+  "fail_sha": "e5755ab9b1df2edd6e2fe1e2d82c97c34971599d",
+  "fix_sha": "0786ecf0160045fe3622f02de27fd250a38e8b1e",
+  "image_tag": "junkdog-artemis-odb-80146605"
+ },
+ {
+  "task_id": "MB-019",
+  "repo": "mybatis/mybatis-3",
+  "fail_sha": "0524f022b6e60dfc983709900495f9809cf0bac2",
+  "fix_sha": "2c61e6e1aeafd46af4c18039a995206ead8d6377",
+  "image_tag": "mybatis-mybatis-3-121933093"
+ },
+ {
+  "task_id": "MB-020",
+  "repo": "petergeneric/stdlib",
+  "fail_sha": "438602031dbbf132044801d44ab8c082253fd758",
+  "fix_sha": "3b48781e1e189fd592d09d3e849dbf3a6bfe81fc",
+  "image_tag": "petergeneric-stdlib-160218990"
+ },
+ {
+  "task_id": "MB-021",
+  "repo": "petergeneric/stdlib",
+  "fail_sha": "7519654a5dcd64389b87efba1ee2d894ed59e155",
+  "fix_sha": "a22e42e57d9f1b33c59a311121234ad5e73db32d",
+  "image_tag": "petergeneric-stdlib-153529639"
+ },
+ {
+  "task_id": "MB-022",
+  "repo": "petergeneric/stdlib",
+  "fail_sha": "95dd3932ab7f78fb4d7e780f916ab0e7ac26c993",
+  "fix_sha": "26f261a15c1768a7bf56b0001363d2a0776375f1",
+  "image_tag": "petergeneric-stdlib-151852759"
+ },
+ {
+  "task_id": "MB-023",
+  "repo": "pmlopes/yoke",
+  "fail_sha": "2933fc8340b6976b9b0718a26db33a3121ade05b",
+  "fix_sha": "d8276a410a0fb3fc510e98bb6d3e81a72762a4ee",
+  "image_tag": "pmlopes-yoke-116845673"
+ },
+ {
+  "task_id": "MB-024",
+  "repo": "sannies/mp4parser",
+  "fail_sha": "b20eb03aa8258c7015e501a81130262c437cce15",
+  "fix_sha": "aa488760d7c9a4018ce7f7c0c0371bb841038b32",
+  "image_tag": "sannies-mp4parser-79847104"
+ },
+ {
+  "task_id": "MB-025",
+  "repo": "sannies/mp4parser",
+  "fail_sha": "ca853b726e61355a8cf5b63f0a3ca6d90e7d5332",
+  "fix_sha": "b1196aeefdcdb5a7642c6192c0042ca071c5a35c",
+  "image_tag": "sannies-mp4parser-110354895"
+ },
+ {
+  "task_id": "MB-026",
+  "repo": "square/okio",
+  "fail_sha": "aae7a847035401e51c6815f611e830b834df6b10",
+  "fix_sha": "c8f79c888a31931fbac2d8a5be69ccd35d895d2d",
+  "image_tag": "square-okio-201546728"
+ },
+ {
+  "task_id": "MB-027",
+  "repo": "square/okio",
+  "fail_sha": "ffc28d67927d01c2900f3646710e564fc945cd7a",
+  "fix_sha": "d07412cc7cb917f852442d3d8ea056e374bad402",
+  "image_tag": "square-okio-53590049"
+ },
+ {
+  "task_id": "MB-028",
+  "repo": "swagger-api/swagger-core",
+  "fail_sha": "bc6c9a00d1f73f6b28cba584fc5cf188253cbb99",
+  "fix_sha": "1195f013f081d4197f03e0ffe8192ccd2c0019e0",
+  "image_tag": "swagger-api-swagger-core-265204530"
+ },
+ {
+  "task_id": "MB-045",
+  "repo": "swagger-api/swagger-core",
+  "fail_sha": "dc766c49b7326a493857b5cce6db0d7aab174e6b",
+  "fix_sha": "5a73a6edac2c22b73f138c2e165e5cdc6789194b",
+  "image_tag": "swagger-api-swagger-core-232498510"
+ },
+ {
+  "task_id": "MB-050",
+  "repo": "traccar/traccar",
+  "fail_sha": "15f3258905e964ab3b23d9c11fde4a1946ef10b0",
+  "fix_sha": "f1bfd2e7e8791c8658f2196bc0ebd3f8294ac38e",
+  "image_tag": "tananaev-traccar-221926468"
+ },
+ {
+  "task_id": "MB-029",
+  "repo": "traccar/traccar",
+  "fail_sha": "416ea87605b13f329430fbbb6a4aa1c002086514",
+  "fix_sha": "2ba060bc29ee529c5492b098b21927e15d815cb1",
+  "image_tag": "tananaev-traccar-94037390"
+ },
+ {
+  "task_id": "MB-030",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "1d669fc03b23fb1416d2af0b9a01792a8b2f56b8",
+  "fix_sha": "50289b59c8dcef4f10f05cd04ae92d8c9158b33c",
+  "image_tag": "twilio-twilio-java-250536511"
+ },
+ {
+  "task_id": "MB-031",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "6bf2d1f7508619f0c62d4beda69084cc599e1360",
+  "fix_sha": "e103033a6e50af9c64e1f61a542559fa0ec94bf3",
+  "image_tag": "twilio-twilio-java-266079633"
+ },
+ {
+  "task_id": "MB-032",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "74db5981f717bb40eb0c82a9df411ac6939a5a05",
+  "fix_sha": "b169e5ef2ea4474c82328d1bd33684258718b07b",
+  "image_tag": "twilio-twilio-java-266079628"
+ },
+ {
+  "task_id": "MB-033",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "7b25b9aacfed3b557ac11749bbdb91732143a6a1",
+  "fix_sha": "6adf1dfa28a4b01f04f6b1bd361c30c994aac975",
+  "image_tag": "twilio-twilio-java-257036523"
+ },
+ {
+  "task_id": "MB-034",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "94444bc01215efd223a37991f1e4da6e5a1af6a6",
+  "fix_sha": "f38f9e8a4fbf64b3fe1e695c07c23e8ec8afafcb",
+  "image_tag": "twilio-twilio-java-266091915"
+ },
+ {
+  "task_id": "MB-035",
+  "repo": "twilio/twilio-java",
+  "fail_sha": "b5feda981cfa71fd120cbe52a3b60e80db027d05",
+  "fix_sha": "348eff74b1121f2eec28f3e5f4c0e13991311981",
+  "image_tag": "twilio-twilio-java-257036174"
+ },
+ {
+  "task_id": "MB-036",
+  "repo": "vkostyukov/la4j",
+  "fail_sha": "061de4cad70be5114f0b9cb5491e9c75c0b6ad11",
+  "fix_sha": "74402524f188391b908ab7e6db63b4e5ecdacf2b",
+  "image_tag": "vkostyukov-la4j-44960460"
+ },
+ {
+  "task_id": "MB-037",
+  "repo": "vkostyukov/la4j",
+  "fail_sha": "64a181e9448519c44c759644ecab8b28cb5ad53b",
+  "fix_sha": "e04cc9d032952bcfb26f5db3c0e19f56f911abcb",
+  "image_tag": "vkostyukov-la4j-45524421"
+ },
+ {
+  "task_id": "MB-051",
+  "repo": "vkostyukov/la4j",
+  "fail_sha": "c045d7b0b31669b87b497b54ad07447d01c90459",
+  "fix_sha": "1d17b2e33ee85c3767a7d0d801b60a57df87a797",
+  "image_tag": "vkostyukov-la4j-45918822"
+ },
+ {
+  "task_id": "MB-046",
+  "repo": "wmixvideo/nfe",
+  "fail_sha": "12c8a862172bb697d54268935005e83c52e89481",
+  "fix_sha": "491c8724ef888422ad323e237013968c16c6d29b",
+  "image_tag": "wmixvideo-nfe-150897092"
+ },
+ {
+  "task_id": "MB-038",
+  "repo": "wmixvideo/nfe",
+  "fail_sha": "6b374cab4ad19f6074286db2d82213f1bd15b999",
+  "fix_sha": "38085747ca2aecffcaf2fedd6338ee7492c8e0ee",
+  "image_tag": "wmixvideo-nfe-134898762"
+ },
+ {
+  "task_id": "MB-047",
+  "repo": "wmixvideo/nfe",
+  "fail_sha": "9bbd756cd8d0d17fdd8f5631dc1c26b761d78e10",
+  "fix_sha": "2f4ba663c0c9b4a122a06cf4c951787b529224f6",
+  "image_tag": "wmixvideo-nfe-128705455"
+ },
+ {
+  "task_id": "MB-048",
+  "repo": "wmixvideo/nfe",
+  "fail_sha": "c6c38f6e112fe1ddc01dc1e55b76702374057288",
+  "fix_sha": "acefb259afd46a7d9e45de92e0dc583ded9e9157",
+  "image_tag": "wmixvideo-nfe-126494335"
+ },
+ {
+  "task_id": "MB-039",
+  "repo": "zxing/zxing",
+  "fail_sha": "08e5431d995a88d443c06406520e62e2e0d02034",
+  "fix_sha": "a1a51de290b744d9f4bc106ca7ef3b5b45928b67",
+  "image_tag": "zxing-zxing-139981065"
+ }
+]
