@@ -1,0 +1,9 @@
+[
+ {
+  "task_id": "MB-003",
+  "repo": "Flipkart/foxtrot",
+  "fail_sha": "ea3148943146ab1197d6d0e9a95f1b75a2e4cfd8",
+  "fix_sha": "65af51634f0b5353b5c6c8b27ff20f368d45615d",
+  "image_tag": "Flipkart-foxtrot-97843463"
+ }
+]
