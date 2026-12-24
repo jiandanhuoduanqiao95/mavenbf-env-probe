@@ -1,0 +1,81 @@
+name: synth-tier-verify
+
+# Three criteria (L1 / L2 / L3) for synthesized-tier candidate patches (Plan Jia, RQ3), one job per
+# candidate. The image starts on its passed tree; scripts/synth_tier_verify.sh applies the forward
+# (break) patch and then the candidate patch to run_passed.sh. The manifest is a JSON list of
+# {label, tag, synth_id, break_b64, patch_b64}; no model is called.
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path in this repository of a JSON list of {label, tag, synth_id, break_b64, patch_b64}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the manifest
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$MANIFEST"
+          jq -c '{include: [.[] | {label, tag, synth_id, break_b64, patch_b64}]}' "$MANIFEST" > matrix.json
+          echo "patches=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LABEL: ${{ matrix.label }}
+      SYNTH_ID: ${{ matrix.synth_id }}
+      TAG: ${{ matrix.tag }}
+      BREAK_B64: ${{ matrix.break_b64 }}
+      PATCH_B64: ${{ matrix.patch_b64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify
+        run: |
+          set +e
+          printf '%s' "$BREAK_B64" | base64 -d > "break-$LABEL.diff"
+          printf '%s' "$PATCH_B64" | base64 -d > "patch-$LABEL.diff"
+          bash scripts/synth_tier_verify.sh "$TAG" "$SYNTH_ID" "$LABEL" "break-$LABEL.diff" "patch-$LABEL.diff" "tier-$LABEL"
+          echo "TIER_EXIT=$?"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tier-${{ matrix.label }}
+          path: tier-${{ matrix.label }}
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  assemble:
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tier-*
+          path: all
+          merge-multiple: false
+      - run: |
+          ls all | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tier-all
+          path: all
+          if-no-files-found: warn
+          include-hidden-files: false
