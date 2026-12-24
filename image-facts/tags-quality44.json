@@ -1,0 +1,178 @@
+[
+ {
+  "tag": "Azure-azure-sdk-for-java-138243244",
+  "task_id": "QB-001"
+ },
+ {
+  "tag": "Azure-azure-sdk-for-java-137945691",
+  "task_id": "QB-002"
+ },
+ {
+  "tag": "Azure-azure-sdk-for-java-136721922",
+  "task_id": "QB-003"
+ },
+ {
+  "tag": "HubSpot-Baragon-91888798",
+  "task_id": "QB-004"
+ },
+ {
+  "tag": "HubSpot-Baragon-79521978",
+  "task_id": "QB-005"
+ },
+ {
+  "tag": "HubSpot-Baragon-86922674",
+  "task_id": "QB-006"
+ },
+ {
+  "tag": "HubSpot-Baragon-86911522",
+  "task_id": "QB-007"
+ },
+ {
+  "tag": "HubSpot-Baragon-91888816",
+  "task_id": "QB-008"
+ },
+ {
+  "tag": "HubSpot-Baragon-89269852",
+  "task_id": "QB-009"
+ },
+ {
+  "tag": "HubSpot-Baragon-79521982",
+  "task_id": "QB-010"
+ },
+ {
+  "tag": "HubSpot-Baragon-86911488",
+  "task_id": "QB-011"
+ },
+ {
+  "tag": "HubSpot-Baragon-83048550",
+  "task_id": "QB-012"
+ },
+ {
+  "tag": "HubSpot-Baragon-89270057",
+  "task_id": "QB-013"
+ },
+ {
+  "tag": "HubSpot-Baragon-89269891",
+  "task_id": "QB-014"
+ },
+ {
+  "tag": "HubSpot-Baragon-104701606",
+  "task_id": "QB-015"
+ },
+ {
+  "tag": "HubSpot-Baragon-85178971",
+  "task_id": "QB-016"
+ },
+ {
+  "tag": "HubSpot-Baragon-79555888",
+  "task_id": "QB-017"
+ },
+ {
+  "tag": "HubSpot-Baragon-89270339",
+  "task_id": "QB-018"
+ },
+ {
+  "tag": "HubSpot-Baragon-104701567",
+  "task_id": "QB-019"
+ },
+ {
+  "tag": "HubSpot-Baragon-85178941",
+  "task_id": "QB-020"
+ },
+ {
+  "tag": "apache-commons-lang-226894246",
+  "task_id": "QB-021"
+ },
+ {
+  "tag": "igniterealtime-Openfire-407103042",
+  "task_id": "QB-022"
+ },
+ {
+  "tag": "jcabi-jcabi-parent-108732422",
+  "task_id": "QB-023"
+ },
+ {
+  "tag": "joel-costigliola-assertj-core-209468547",
+  "task_id": "QB-024"
+ },
+ {
+  "tag": "raphw-byte-buddy-124133318",
+  "task_id": "QB-025"
+ },
+ {
+  "tag": "raphw-byte-buddy-93361745",
+  "task_id": "QB-026"
+ },
+ {
+  "tag": "raphw-byte-buddy-146248651",
+  "task_id": "QB-027"
+ },
+ {
+  "tag": "raphw-byte-buddy-86826620",
+  "task_id": "QB-028"
+ },
+ {
+  "tag": "raphw-byte-buddy-186958650",
+  "task_id": "QB-029"
+ },
+ {
+  "tag": "rinde-RinSim-76296598",
+  "task_id": "QB-030"
+ },
+ {
+  "tag": "rinde-RinSim-46165516",
+  "task_id": "QB-031"
+ },
+ {
+  "tag": "rinde-RinSim-45970006",
+  "task_id": "QB-032"
+ },
+ {
+  "tag": "rinde-RinSim-50180605",
+  "task_id": "QB-033"
+ },
+ {
+  "tag": "rinde-RinSim-52440885",
+  "task_id": "QB-034"
+ },
+ {
+  "tag": "rinde-RinSim-73175857",
+  "task_id": "QB-035"
+ },
+ {
+  "tag": "rinde-RinSim-45948364",
+  "task_id": "QB-036"
+ },
+ {
+  "tag": "square-okio-65096594",
+  "task_id": "QB-037"
+ },
+ {
+  "tag": "square-retrofit-105591966",
+  "task_id": "QB-038"
+ },
+ {
+  "tag": "square-retrofit-81718047",
+  "task_id": "QB-039"
+ },
+ {
+  "tag": "square-wire-68917321",
+  "task_id": "QB-040"
+ },
+ {
+  "tag": "square-wire-68744453",
+  "task_id": "QB-041"
+ },
+ {
+  "tag": "tananaev-traccar-187574671",
+  "task_id": "QB-042"
+ },
+ {
+  "tag": "tananaev-traccar-163222724",
+  "task_id": "QB-043"
+ },
+ {
+  "tag": "zxing-zxing-128622624",
+  "task_id": "QB-044"
+ }
+]
