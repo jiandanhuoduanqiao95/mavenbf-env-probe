@@ -1,0 +1,65 @@
+name: synth-context-export
+
+# Synthesized tier context export (Plan Jia, RQ3): for every synthesized task, start its passed
+# BugSwarm image, break the passed tree with the forward patch, run run_passed.sh and export the
+# same context as context-export.yml (the failing log, the files named in the errors, every pom.xml,
+# the text files next to the error files, a tree listing and git state). One job per task; no model
+# is called. scripts/synth_context_export.sh holds the logic.
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path in this repository of a JSON list of {synth_id, repo, image_tag, break_b64}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the manifest
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$MANIFEST"
+          jq -c '{include: [.[] | {synth_id, repo, image_tag, break_b64}]}' "$MANIFEST" > matrix.json
+          echo "tasks=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  export:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      SYNTH_ID: ${{ matrix.synth_id }}
+      REPO_SLUG: ${{ matrix.repo }}
+      TAG: ${{ matrix.image_tag }}
+      BREAK_B64: ${{ matrix.break_b64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: export
+        run: |
+          set +e
+          printf '%s' "$BREAK_B64" | base64 -d > "break-$SYNTH_ID.patch"
+          bash scripts/synth_context_export.sh "$SYNTH_ID" "$REPO_SLUG" "$TAG" "break-$SYNTH_ID.patch"
+          echo "EXPORT_EXIT=$?"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-${{ matrix.synth_id }}
+          path: |
+            out/context-${{ matrix.synth_id }}
+            export.log
+            failed.log
+            facts.txt
+          if-no-files-found: warn
+          include-hidden-files: false
