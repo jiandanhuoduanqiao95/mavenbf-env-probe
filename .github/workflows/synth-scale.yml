@@ -1,0 +1,63 @@
+name: synth-scale
+
+# Synthesized tier, scale-up (Plan Jia, RQ3): up to three breakage candidates per passed image
+# (easy B5/B6, medium B1-B4, hard two sites in two files), each verified in its container with the
+# forward patch kept as an artifact. One job per image; no model is called.
+# scripts/synth_scale.sh holds the logic.
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "path in this repository of a JSON list of {task_id, repo, image_tag}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      TASKS: ${{ inputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the task list
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$TASKS"
+          jq -c '{include: [.[] | {task_id, repo, image_tag}]}' "$TASKS" > matrix.json
+          echo "tasks=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  scale:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: scale
+        env:
+          TASK_ID: ${{ matrix.task_id }}
+          REPO: ${{ matrix.repo }}
+          TAG: ${{ matrix.image_tag }}
+        run: |
+          set +e
+          bash scripts/synth_scale.sh "$TASK_ID" "$REPO" "$TAG"
+          echo "SCALE_EXIT=$?"
+      - name: trim logs
+        if: always()
+        run: |
+          find synth-* -name "*.log" -size +300k | while read -r f; do tail -c 200000 "$f" > "$f.tail" && mv "$f.tail" "$f"; done
+          du -sh synth-* 2>/dev/null || true
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synth-${{ matrix.task_id }}
+          path: synth-${{ matrix.task_id }}
+          if-no-files-found: warn
+          include-hidden-files: false
