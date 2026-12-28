@@ -1,0 +1,80 @@
+name: e6-verify
+
+# Three criteria (L1 / L2 / L3) for every candidate patch on a RENAMED failing tree, one job per
+# patch, no model call. scripts/e6_verify.sh holds the logic; the manifest is a JSON list of
+# {label, tag, rename_b64, patch_b64}. Both verification stages start from the pristine image,
+# apply the task's renaming patch, then the candidate patch.
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path in this repository of a JSON list of {label, tag, rename_b64, patch_b64}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the manifest
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$MANIFEST"
+          jq -c '{include: [.[] | {label, tag, rename_b64, patch_b64}]}' "$MANIFEST" > matrix.json
+          echo "patches=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LABEL: ${{ matrix.label }}
+      TAG: ${{ matrix.tag }}
+      RENAME_B64: ${{ matrix.rename_b64 }}
+      PATCH_B64: ${{ matrix.patch_b64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify
+        run: |
+          set +e
+          printf '%s' "$RENAME_B64" | base64 -d > "rename-$LABEL.diff"
+          printf '%s' "$PATCH_B64" | base64 -d > "patch-$LABEL.diff"
+          bash scripts/e6_verify.sh "$TAG" "$LABEL" "rename-$LABEL.diff" "patch-$LABEL.diff" "e6tier-$LABEL"
+          echo "TIER_EXIT=$?"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e6tier-${{ matrix.label }}
+          path: e6tier-${{ matrix.label }}
+          if-no-files-found: warn
+          include-hidden-files: false
+
+  assemble:
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e6tier-*
+          path: all
+          merge-multiple: false
+      - run: |
+          ls all | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e6tier-all
+          path: all
+          if-no-files-found: warn
+          include-hidden-files: false
