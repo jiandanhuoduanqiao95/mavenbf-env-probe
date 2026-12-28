@@ -1,0 +1,70 @@
+name: e6-context-export
+
+# E6 renamed-context export (Plan Jia, contamination probe E6): for every selected task, start
+# its failed BugSwarm image, apply the renaming patch to the failing tree, run run_failed.sh,
+# verify that the failure kind is unchanged, and export the same context layout as
+# context-export.yml (the failing log, the files named in the errors, every pom.xml, the text
+# files next to the error files, a tree listing and git state). One job per task; no model call.
+# scripts/e6_context_export.sh holds the logic.
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: "path in this repository of a JSON list of {task_id, repo, image_tag, rename_b64, expect_goal, expect_file, expect_error}"
+        required: true
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      MANIFEST: ${{ inputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: matrix from the manifest
+        id: plan
+        run: |
+          set -e
+          jq -e 'length' "$MANIFEST"
+          jq -c '{include: [.[] | {task_id, repo, image_tag, rename_b64, expect_goal, expect_file, expect_error}]}' "$MANIFEST" > matrix.json
+          echo "tasks=$(jq '.include | length' matrix.json)"
+          echo "matrix=$(cat matrix.json)" >> "$GITHUB_OUTPUT"
+
+  export:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      TASK_ID: ${{ matrix.task_id }}
+      REPO_SLUG: ${{ matrix.repo }}
+      TAG: ${{ matrix.image_tag }}
+      RENAME_B64: ${{ matrix.rename_b64 }}
+      EXPECT_GOAL: ${{ matrix.expect_goal }}
+      EXPECT_FILE: ${{ matrix.expect_file }}
+      EXPECT_ERROR: ${{ matrix.expect_error }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: export
+        run: |
+          set +e
+          printf '%s' "$RENAME_B64" | base64 -d > "rename-$TASK_ID.patch"
+          bash scripts/e6_context_export.sh "$TASK_ID" "$REPO_SLUG" "$TAG" "rename-$TASK_ID.patch" \
+            "$EXPECT_GOAL" "$EXPECT_FILE" "$EXPECT_ERROR"
+          echo "EXPORT_EXIT=$?"
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: context-${{ matrix.task_id }}
+          path: |
+            out/context-${{ matrix.task_id }}
+            export.log
+            failed.log
+            facts.txt
+          if-no-files-found: warn
+          include-hidden-files: false
