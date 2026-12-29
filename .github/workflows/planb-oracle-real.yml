@@ -87,8 +87,8 @@ jobs:
           docker exec rcheck /bin/bash -lc '
             set +e
             bd=$(ls -d /home/*/build 2>/dev/null | head -1)
-            cd "$bd" 2>/dev/null
-            if [ -z "$bd" ] || [ $? -ne 0 ]; then echo "DIFF_CD_FAILED=1"; exit 0; fi
+            if [ -z "$bd" ]; then echo "DIFF_CD_FAILED=1"; exit 0; fi
+            cd "$bd" || { echo "DIFF_CD_FAILED=1"; exit 0; }
             fp=$(ls -d failed/*/* 2>/dev/null | head -1)
             pp=$(ls -d passed/*/* 2>/dev/null | head -1)
             ls -d "$fp" "$pp" || { echo "TREES_NOT_FOUND"; exit 0; }
